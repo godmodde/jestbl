@@ -1,7 +1,9 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- картинки детского мира: готовые PNG 256 px с заданным размером */
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import type { ComponentProps } from "react";
 
 import { AGE_COOKIE, type KidsAge } from "@/lib/device";
 
@@ -9,6 +11,11 @@ import { AGE_COOKIE, type KidsAge } from "@/lib/device";
 
 function remember(age: KidsAge | null) {
   document.cookie = `${AGE_COOKIE}=${age ?? ""}; path=/; max-age=${age ? 60 * 60 * 24 * 365 : 0}; samesite=lax`;
+}
+
+/** Ссылка в детский мир сразу с возрастом (блоки на «Учиться»): выбор не спрашивается второй раз. */
+export function AgeLink({ age, ...props }: ComponentProps<typeof Link> & { age: KidsAge }) {
+  return <Link {...props} prefetch={false} onClick={() => remember(age)} />;
 }
 
 const AGES: { age: KidsAge; title: string; years: string; picture: string }[] = [
@@ -42,7 +49,7 @@ export function AgeChip({ age }: { age: KidsAge }) {
   const router = useRouter();
   return (
     <button type="button" onClick={() => { remember(null); router.refresh(); }}
-      className="press inline-flex min-h-14 items-center gap-2 rounded-full bg-track px-4 font-semibold text-ink-2 transition-colors hover:text-ink">
+      className="press inline-flex min-h-14 items-center gap-2 rounded-full bg-track px-3 font-semibold whitespace-nowrap text-ink-2 transition-colors hover:text-ink sm:px-4">
       {AGES.find((a) => a.age === age)!.years}
       <span className="text-sm font-medium text-muted max-sm:sr-only">сменить</span>
     </button>

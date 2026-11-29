@@ -14,7 +14,11 @@ const progressSaved = (page: Page, step: number) =>
 test("первый урок: найти, пересмотреть видео, разобрать, ответить, исправить ошибку, продолжить с места", async ({ page }) => {
   // 1. Найти и открыть первый урок
   await page.goto("/");
+  // «Начать первый урок» ведёт в «Обучение» (заказчик 2026-11-20), оттуда — урок из плашки «Для взрослых».
   await page.getByRole("link", { name: /Начать первый урок/ }).first().click();
+  await expect(page).toHaveURL(/\/learn$/, { timeout: 15_000 });
+  await page.getByRole("button", { name: "Попробовать: для взрослых, с нуля" }).click();
+  await page.getByRole("dialog").getByRole("link", { name: /Начать урок/ }).click();
   // Dev-сервер собирает страницу урока по запросу: переход занимает до нескольких секунд.
   await expect(page).toHaveURL(/\/learn\/zdorovaemsya$/, { timeout: 15_000 });
   await expect(page.getByRole("heading", { level: 1, name: "Здороваемся" })).toBeVisible();
@@ -52,8 +56,10 @@ test("первый урок: найти, пересмотреть видео, р
   await expect(page.getByRole("heading", { name: "Посмотрите жест «До свидания»" })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Посмотрите жест «До свидания»" })).toBeVisible();
+  // «Учиться» (схема заказчика 2026-11-19): над пробным уроком — где остановились и кнопка «Продолжить».
   await page.goto("/learn");
-  await expect(page.getByRole("heading", { level: 1, name: /Продолжить: Здороваемся/ })).toBeVisible();
+  await expect(page.getByText(/Вы остановились: Здороваемся/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Продолжить/ })).toHaveAttribute("href", "/learn/zdorovaemsya");
 });
 
 test("избранное, поиск в словаре и возвращение через повторение", async ({ page }) => {
@@ -127,7 +133,7 @@ test("урок целиком: все шаги до «Урок пройден»,
     await expect(page.getByRole("link", { name: new RegExp(`^${title}`) })).toBeVisible();
   }
   await page.goto("/learn");
-  await expect(page.getByRole("heading", { level: 1, name: /Продолжить: Знакомимся/ })).toBeVisible();
+  await expect(page.getByText(/Вы остановились: Знакомимся/)).toBeVisible();
 });
 
 test("плашка о cookie видна при первом визите и закрывается", async ({ browser }) => {
@@ -233,8 +239,23 @@ test("малыши 3–5: два варианта, без «Найди отли�
   await answerRounds(page, 4);
   await saved;
   await expect(page.getByRole("img", { name: /^(3 звезды|5 звёзд|10 звёзд)$/ })).toBeVisible();
+  // Первые звёзды открывают кепку мишки (от 3) — итог показывает новую вещь.
+  await expect(page.getByRole("link", { name: /для мишки/ })).toBeVisible();
   await page.getByRole("link", { name: /В альбом/ }).click();
-  await expect(page.getByLabel(/^В копилке (3 звезды|5 звёзд|10 звёзд)$/)).toBeVisible();
+  await expect(page.getByLabel(/^В копилке (3 звезды|5 звёзд|10 звёзд)\. Мой мишка$/)).toBeVisible();
+});
+
+// Мишка-друг (договор, п. 2–3): вещи открываются звёздами, надетое помнится на устройстве.
+test("мишка: бантик надевается и остаётся после перезагрузки, кепка ждёт звёзд", async ({ page }) => {
+  await page.goto("/kids");
+  await page.getByRole("button", { name: /Дети/ }).click();
+  await page.getByRole("link", { name: /Мой мишка/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Мой мишка" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Кепка: откроется за 3 звезды/ })).toBeDisabled();
+  await page.getByRole("button", { name: "Надеть: бантик" }).click();
+  await expect(page.getByRole("img", { name: "Мишка: бантик" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Снять: бантик" })).toHaveAttribute("aria-pressed", "true");
 });
 
 // Алфавит (решение заказчика 2026-11-10): взрослым — ролики и тест с выбором ответа, детям — обвести, найти букву, показать букву.
@@ -310,27 +331,45 @@ test("алфавит детям: обвести, найти букву, тест
 });
 
 
-// Варианты макета (согласование 2026-11-10): кнопка слева снизу; в 2 и 3 — детский альбом по наброску Леры и новые игры.
-test("варианты макета: «Цвет» — альбом по наброску, «Найди в комнате» до итога", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+// Варианты макета: кнопка слева снизу; 2 — копия основного для отдельных правок (2026-11-29), вариант 3 «Плюш» удалён.
+test("варианты макета: вариант 2 — та же раскладка, что основной", async ({ page }) => {
   await page.goto("/kids");
   await page.getByRole("button", { name: /Дети/ }).click();
   await expect(page.getByRole("link", { name: /Играть: Найди жест/ })).toBeVisible();
   await page.getByRole("button", { name: "Варианты" }).click();
-  await page.getByRole("dialog", { name: "Варианты макета" }).getByRole("button", { name: /Цвет/ }).click();
+  await page.getByRole("dialog", { name: "Варианты макета" }).getByRole("button", { name: /Вариант 2/ }).click();
   await expect(page.locator("html")).toHaveAttribute("data-v", "2");
-  await expect(page.getByRole("link", { name: /Играть: Лопни шарики/ })).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.getByRole("link", { name: /Играть: Найди в комнате/ }).click();
-  for (let round = 0; round < 4; round++) {
-    await expect(page.getByRole("list", { name: `Шаг ${round + 1} из 4` })).toBeVisible();
-    const items = page.locator('main button[aria-label]:not([aria-label="Медленнее"]):not([disabled])');
-    const moved = round < 3 ? page.getByRole("list", { name: `Шаг ${round + 2} из 4` }) : page.getByRole("link", { name: /В альбом/ });
-    for (let n = 0, count = await items.count(); n < count; n++) {
-      await items.nth(n).click();
-      await page.waitForTimeout(1100);
-      if (await moved.isVisible()) break;
-    }
+  await expect(page.getByRole("link", { name: /Играть: Найди жест/ })).toBeVisible();
+});
+
+// «Учиться» по схеме заказчика (2026-11-19): три блока по возрасту с ценой; детский блок открывается сразу с возрастом.
+test("учиться: блоки по возрасту, «Открыть» малышей — без вопроса о возрасте", async ({ page }) => {
+  await page.goto("/learn");
+  // «Давай попробуем» (заказчик 2026-11-20): плашки-превью «Для детей» и «Для взрослых», по «Попробовать» — окно с упражнением:
+  // сначала знакомство с тремя жестами (видео и значение), потом проверка — узнать те же жесты. Новичок не угадывает: ответ он видел.
+  await expect(page.getByRole("heading", { level: 1, name: "Давай попробуем" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Попробовать: для детей 3–12 лет" })).toBeVisible();
+  await page.getByRole("button", { name: "Попробовать: для взрослых, с нуля" }).click();
+  const adult = page.getByRole("dialog").getByRole("article");
+  for (let step = 1; step <= 3; step++) {
+    await expect(adult.getByRole("list", { name: `Шаг ${step} из 6` })).toBeVisible();
+    await adult.getByRole("button", { name: /Дальше/ }).click();
   }
-  await expect(page.getByRole("link", { name: /В альбом/ })).toBeVisible();
+  for (let step = 4; step <= 6; step++) {
+    await expect(adult.getByRole("list", { name: `Шаг ${step} из 6` })).toBeVisible();
+    const options = adult.getByRole("group", { name: "Что означает жест?" }).getByRole("button");
+    // Неверный ответ оставляет на месте, верный блокирует варианты до следующего шага.
+    for (let n = 0; n < 3 && !(await options.first().isDisabled()); n++) await options.nth(n).click();
+    await page.waitForTimeout(1100);
+  }
+  await expect(adult.getByRole("link", { name: /Продолжить урок/ })).toHaveAttribute("href", "/learn/zdorovaemsya");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  for (const t of ["3–5 лет", "6–12 лет", "Для взрослых"]) await expect(page.getByRole("heading", { level: 3, name: t })).toBeVisible();
+  await expect(page.getByText(/3\s000\s₽\sв\sмесяц/).first()).toBeVisible();
+  await page.getByRole("link", { name: "Открыть курс 3–5 лет" }).click();
+  await expect(page.getByLabel(/В копилке/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Малыши/ })).toHaveCount(0);
+  await expect(page.getByText("3–5 лет")).toBeVisible();
 });

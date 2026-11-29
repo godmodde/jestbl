@@ -23,8 +23,6 @@ export default async function HomePage() {
     getLearnHome(device), getDactylTemplates(),
   ]);
   if (!hero || !howSign || !bye || !spasibo || !sorry || !adult || !learn || !like || !kot || !sobaka || !ryba) notFound();
-  const first = home.topics.find((t) => t.status === "open")?.lessons[0];
-  const firstHref = `/learn/${first?.slug ?? "zdorovaemsya"}`;
   // Прогресс первого урока этого устройства: «Платформа в действии» показывает настоящие цифры.
   const lesson = [hero, bye, spasibo, howSign, sorry];
   const lessonSigns = lesson.map((s) => ({ slug: s.sign.slug, title: s.sign.title }));
@@ -99,7 +97,8 @@ export default async function HomePage() {
         <h2 id="final" className="m-0 max-w-[14ch] font-display text-[clamp(48px,8vw,128px)] leading-[0.92] font-semibold tracking-[-0.045em]">
           Попробуйте <span className="type-gloss">один урок</span>
         </h2>
-        <ButtonLink href={firstHref}>Начать первый урок <Arrow /></ButtonLink>
+        {/* «Начать первый урок» ведёт в «Обучение» (заказчик 2026-11-20): там выбор — попробовать, курс по возрасту, тема. */}
+        <ButtonLink href="/learn">Начать первый урок <Arrow /></ButtonLink>
         <p className="m-0 text-muted">Можно с нуля · в своём темпе</p>
       </section>
     </main>

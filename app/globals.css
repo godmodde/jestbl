@@ -204,78 +204,297 @@ body:has(main.bands > section.bg-paper:first-child) > header { background: var(-
 
 
 /* ── Варианты макета (кнопка «Варианты», согласование 2026-11-10) ─────────────────────────────────────────────
-   1 — исходник. 2 «Мех» и 3 «Фетр» — предложения по референсам Леры: без зелёного, оранжевого и ядовитых цветов.
-   Взрослым — те же раскладки строже (меняется только акцент); детям — плюш: пушистые рамки видео, плюшевые буквы, 3D-кнопки. */
+   1 — основной; 2 — его копия для отдельных правок (2026-11-29): правила 1 действуют и для 2 через :is([data-v="1"], [data-v="2"]),
+   своё у 2 — через [data-v="2"]. Вариант 3 «Плюш» удалён 2026-11-29. */
 
 /* Акцент 2 — синий, как шариковая ручка наброска Леры; контраст белого текста 9,6:1, на бумаге 8,6:1. */
-[data-v="2"] {
-  --color-accent: #2B3F94; --color-accent-strong: #22337A; --color-accent-soft: #E8EBF6;
-  --color-stage: #E9ECF6; --color-stage-deep: #DCE1F1;
-  --color-star: #F2C230; --color-star-ink: var(--color-ink); --star-rim: #8F6C00;
-  /* Детям — цвета логотипа pAv, без меха (заказчик 2026-11-11: «пока вместо пушистых — цветные»). */
-  --plush-a: #45A5E5; --plush-b: #C8286A; --plush-c: #9A6ADB; --plush-d: #FFD23F; --plush-base: #F7F2EA; --plush-spot: #2B3F94;
-  /* Буквы заголовков: голубой и сиреневый темнее, вместо жёлтого — синий акцент (на бумаге не ниже 3:1). */
-  --plush-ink-a: #2C86C8; --plush-ink-c: #7B4FC4; --plush-ink-d: #2B3F94;
-  /* Значки: белые на малиновом и сиреневом, тушью на голубом и жёлтом. */
-  --plush-fg-b: #fff; --plush-fg-c: #fff;
-  --plush: none; --plush-text: none; --plush-text-sm: none;
-}
 /* Акцент 3 — слива; контраст белого текста 10,7:1. */
-[data-v="3"] {
+:is([data-v="1"], [data-v="2"]) {
   --color-accent: #5E2E6B; --color-accent-strong: #4B2456; --color-accent-soft: #F1E8F2;
   --color-stage: #F2EAF1; --color-stage-deep: #E7DAE5;
   --color-star: #F2C230; --color-star-ink: var(--color-ink); --star-rim: #8F6C00;
   --plush-a: #E8B9C8; --plush-b: #AFCBE6; --plush-c: #CDB8DC; --plush-d: #F1DE9C; --plush-base: #F3ECE4; --plush-spot: #5E2E6B;
-  /* Плюш (заказчик 2026-11-11: «3 вариант сделай плюшевым») — мех вместо фетра. Буквы заголовков темнее пастели: на бумаге не ниже 3:1. */
-  --plush-ink-a: #CF6A90; --plush-ink-b: #4A8FCB; --plush-ink-c: #9873C6; --plush-ink-d: #A0648F;
-  --plush: url(#fur); --plush-text: url(#fur-t); --plush-text-sm: url(#fur-m);
+  /* Плюш — материал заказчика fluffy/ (2026-11-19), перекрашен в эти тона (design/fluffy-cut.mjs). */
 }
 /* Жёлтая звезда на бумаге держится ободком (3:1 с фоном), число — тушью. */
-:is([data-v="2"], [data-v="3"]) .text-star svg { stroke: var(--star-rim); stroke-width: 1.4; }
+:is([data-v="1"], [data-v="2"]) .text-star svg { stroke: var(--star-rim); stroke-width: 1.4; }
 
 /* Позиционирование плюша — в слое компонентов: классы absolute/fixed на месте его перебивают. */
 @layer components {
   .fluffy, .plush-pad { position: relative; isolation: isolate; }
 }
-/* Пушистая рамка видео: мех или фетр — отдельным слоем под кадром, сам кадр фильтр не трогает. */
-:is([data-v="2"], [data-v="3"]) .fluffy { padding: 14px; }
-:is([data-v="2"], [data-v="3"]) .fluffy::before {
+/* Рамка видео — отдельным слоем под кадром. */
+:is([data-v="1"], [data-v="2"]) .fluffy { padding: 14px; }
+:is([data-v="1"], [data-v="2"]) .fluffy::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 36px;
-  background: var(--fluff, var(--plush-a)); filter: var(--plush);
+  background: var(--fluff, var(--plush-a));
 }
-:is([data-v="2"], [data-v="3"]) .fluffy > * { box-shadow: inset 0 2px 12px rgb(29 28 26 / .28); border-radius: 22px; }
+:is([data-v="1"], [data-v="2"]) .fluffy > * { box-shadow: inset 0 2px 12px rgb(29 28 26 / .28); border-radius: 22px; }
 
-/* Плюшевая кнопка-подушка: игры, стрелки, выбор. Слой с фильтром — под содержимым. */
-:is([data-v="2"], [data-v="3"]) .plush-pad::before {
+/* Кнопка-подушка: игры, стрелки, выбор. Слой — под содержимым. */
+:is([data-v="1"], [data-v="2"]) .plush-pad::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: var(--pad, var(--plush-a)); filter: var(--plush);
+  background: var(--pad, var(--plush-a));
 }
-:is([data-v="2"], [data-v="3"]) .plush-pad { background: transparent; border-color: transparent; }
+:is([data-v="1"], [data-v="2"]) .plush-pad { background: transparent; border-color: transparent; }
 
-/* Плюшевые буквы заголовков детского мира. */
-:is([data-v="2"], [data-v="3"]) .plush-text { font-family: var(--font-plush), var(--font-display); font-weight: 900; letter-spacing: .01em; filter: var(--plush-text); }
-/* Заголовки до ~40 px — ворс короче, иначе буквы теряют форму. */
-:is([data-v="2"], [data-v="3"]) .plush-text.plush-sm { filter: var(--plush-text-sm); }
-:is([data-v="2"], [data-v="3"]) .plush-text > span:nth-child(4n+1) { color: var(--plush-ink-a, var(--plush-a)); }
-:is([data-v="2"], [data-v="3"]) .plush-text > span:nth-child(4n+2) { color: var(--plush-ink-b, var(--plush-b)); }
-:is([data-v="2"], [data-v="3"]) .plush-text > span:nth-child(4n+3) { color: var(--plush-ink-c, var(--plush-c)); }
-:is([data-v="2"], [data-v="3"]) .plush-text > span:nth-child(4n+4) { color: var(--plush-ink-d, var(--plush-d)); }
+/* ── Плюшевый материал заказчика fluffy/ — пушистые цифры и плашки, перекрашенные в тона (public/plush/, design/fluffy-cut.mjs).
+   Тон элемента — data-tone="a…d" (по умолчанию a), как --plush-a…d. Вариант 3 «Плюш», где плашки были мехом, удалён 2026-11-29. */
+/* Пушистые буквы — цветной растровый шрифт заказчика Fluffy Pink Caps (fluffy-fonts.zip, 2026-11-29): мех внутри шрифта, только кириллица.
+   Цвет — не color, а фильтр тона у каждой буквы (#plush-tN, PlushInk в components/plush.tsx): палитра прежних букв по кругу.
+   Файл 2,2 МБ — грузится, только когда на странице есть пушистая надпись.
+   Высота буквы с мехом — 0,70 кегля, у прежних букв-картинок 0,78 — отсюда 1,11em. Поля вокруг букв широкие — сводим на 0,07em,
+   мех соседних букв касается, как у картинок (иначе «ДЛЯ ВЗРОСЛЫХ» переносится на плашке, «ПОПРОБУЕМ» не влезает в телефон). */
+@font-face { font-family: "Fluffy Pink Caps"; src: url("/fonts/FluffyPinkCaps-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+.plush-font { font-family: "Fluffy Pink Caps", var(--font-kids), var(--font-display); font-weight: 400; font-size: 1.11em; letter-spacing: -0.07em; font-synthesis: none; }
+/* Цифры и знаки рядом с пушистыми буквами: детский шрифт, высота цифры = высоте пушистой прописной, мягкий объём. */
+.plush-glyph { font-family: var(--font-kids), var(--font-display); font-weight: 800; font-size: 1.08em; line-height: .78; letter-spacing: -0.01em;
+  text-shadow: 0 1px 0 rgb(255 255 255 / .55), 0 2px 1px rgb(29 28 26 / .12), 0 6px 10px rgb(29 28 26 / .16); }
+.plush-abc { display: inline-flex; flex-wrap: wrap; align-items: flex-end; column-gap: .28em; row-gap: .12em; vertical-align: bottom; }
+:is([data-v="1"], [data-v="2"]) :is(.plush-pad, .fluffy) { --t-circle: url(/plush/circle-a.webp); --t-card: url(/plush/card-a.webp); --t-wide: url(/plush/wide-a.webp); --t-frame: url(/plush/frame-a.webp); }
+:is([data-v="1"], [data-v="2"]) [data-tone="b"] { --t-circle: url(/plush/circle-b.webp); --t-card: url(/plush/card-b.webp); --t-wide: url(/plush/wide-b.webp); --t-frame: url(/plush/frame-b.webp); }
+:is([data-v="1"], [data-v="2"]) [data-tone="c"] { --t-circle: url(/plush/circle-c.webp); --t-card: url(/plush/card-c.webp); --t-wide: url(/plush/wide-c.webp); --t-frame: url(/plush/frame-c.webp); }
+:is([data-v="1"], [data-v="2"]) [data-tone="d"] { --t-circle: url(/plush/circle-d.webp); --t-card: url(/plush/card-d.webp); --t-wide: url(/plush/wide-d.webp); --t-frame: url(/plush/frame-d.webp); }
+/* Плашки нарисованы в пропорциях своих мест (лист 2026-11-19) — элементы получают ровно пропорции файла,
+   масштаб только равномерный: мех нигде не растягивается. */
+:is([data-v="1"], [data-v="2"]) .plush-pad::before { border-radius: 0; background: var(--t-wide) center / 100% 100% no-repeat; }
+:is([data-v="1"], [data-v="2"]) .plush-pad:not(.rounded-full, .block-card, .topic-card) { aspect-ratio: 769 / 367; }
+:is([data-v="1"], [data-v="2"]) .plush-pad.rounded-full::before { background-image: var(--t-circle); background-size: contain; }
+/* Рамка видео (715×858, ровно 5:6) — поверх кадра: края видео на 26–31 px уходят под мех, видно только окно (528×656),
+   поэтому угол кадра всегда совпадает с окном. Кадр — 590×708 в координатах файла; рамка выступает за него:
+   слева и справа 62,5 (10,59 %), сверху 70 (9,89 %), снизу 80 (11,30 % — с тенью). Поля .fluffy — от ширины родителя,
+   чтобы рамка целиком помещалась в своём месте: кадр 590/715 ширины, сверху 70/715, снизу 80/715. */
+:is([data-v="1"], [data-v="2"]) .fluffy { padding: 0; width: 82.52%; margin: 9.79% auto 11.19%; }
+:is([data-v="1"], [data-v="2"]) .fluffy::before { content: none; }
+:is([data-v="1"], [data-v="2"]) .fluffy::after {
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  inset: -9.89% -10.59% -11.3%; background: var(--t-frame) center / 100% 100% no-repeat;
+}
+:is([data-v="1"], [data-v="2"]) .fluffy > * { border-radius: 0; box-shadow: none; }
 
+/* «Учиться» (схема заказчика 2026-11-19): блоки по возрасту. Детские — вертикальная плашка 391:444 без растяжения;
+   взрослый — сиреневый глянец. */
+/* ── Вариант 1 «Основной» (заказчик 2026-11-19: «в вариант 1 стиль из 4-го, не трогая сетку упражнений»; был вариантом 5):
+   раскладка исходника (альбом наклеек, прежние игры), материалы варианта 4 (глянец, пушистые буквы, детский шрифт).
+   Палитра светлее: бумага почти белая, полосы и линии — с лёгкой сиреневой подложкой, акцент — индиго (белый текст 6,4:1). */
+:is([data-v="1"], [data-v="2"]) {
+  --color-paper: #FAF7F3; --color-shade: #F2EDF7; --color-surface: #FFFFFF; --color-line: #E5DEEE; --color-track: #F0EAF6; --color-frame: #E9E4EF;
+  --color-accent: #4F56C8; --color-accent-strong: #3F45A8; --color-accent-soft: #ECEDFB; --color-stage: #EEEDFB; --color-stage-deep: #E2E1F7;
+}
+/* Взрослые списки (уроки, сферы, словарь) — глянцевые плашки светлой пастели по кругу вместо бежевых карточек с рамкой. */
+:is([data-v="1"], [data-v="2"]) .tiles > li { --tile: var(--plush-a); --tile-ink: var(--ink-a); }
+:is([data-v="1"], [data-v="2"]) .tiles > li:nth-child(4n+2) { --tile: var(--plush-b); --tile-ink: var(--ink-b); }
+:is([data-v="1"], [data-v="2"]) .tiles > li:nth-child(4n+3) { --tile: var(--plush-c); --tile-ink: var(--ink-c); }
+:is([data-v="1"], [data-v="2"]) .tiles > li:nth-child(4n+4) { --tile: var(--plush-d); --tile-ink: var(--ink-d); }
+/* Разделы библиотеки: у раздела один тон — плашки и подпись раздела читаются группой. */
+:is([data-v="1"], [data-v="2"]) .tiles[data-tone="a"] > li { --tile: var(--plush-a); --tile-ink: var(--ink-a); }
+:is([data-v="1"], [data-v="2"]) .tiles[data-tone="b"] > li { --tile: var(--plush-b); --tile-ink: var(--ink-b); }
+:is([data-v="1"], [data-v="2"]) .tiles[data-tone="c"] > li { --tile: var(--plush-c); --tile-ink: var(--ink-c); }
+:is([data-v="1"], [data-v="2"]) .tiles[data-tone="d"] > li { --tile: var(--plush-d); --tile-ink: var(--ink-d); }
+:is([data-v="1"], [data-v="2"]) .lib-section h3 { color: var(--tone-ink); }
+/* Последняя плашка в нечётном ряду на телефоне — на всю ширину, без пустой ячейки рядом. */
+@media (max-width: 767px) { .lib-grid > li:last-child:nth-child(odd) { grid-column: span 2; } }
+/* «Все слова А–Я» — широкая плашка: название и прогресс в одну строку. */
+@media (min-width: 640px) {
+  .all-words a { grid-template-columns: minmax(0, 1fr) minmax(12rem, 22rem); align-items: center; }
+}
 
-/* Шарики: всплывают снизу вверх по кругу, медленно — по движущейся цели легко попасть. */
+/* Взрослые плитки — тонированное стекло своего тона (заказчик 2026-11-29: «весь глянец в стиле liquid glass»); без контура
+   («контур выдаёт колхоз»), край — светлый блик. Текст, значки и полоска прогресса — глубоким тоном своей плашки. */
+:is([data-v="1"], [data-v="2"]) .tiles > li > a {
+  --glass-tint: var(--tile); border-color: transparent; border-radius: 22px; color: var(--tile-ink);
+  transition: translate .25s var(--ease-out-soft), box-shadow .25s var(--ease-out-soft);
+}
+:is([data-v="1"], [data-v="2"]) .tiles > li > a:hover { border-color: transparent; translate: 0 -2px; }
+:is([data-v="1"], [data-v="2"]) .tiles > li > a :is(.text-muted, .text-ink-2) { color: color-mix(in oklab, var(--tile-ink) 92%, white); }
+:is([data-v="1"], [data-v="2"]) .tiles > li > a :is(.text-accent, .bg-accent) { color: var(--tile-ink); }
+:is([data-v="1"], [data-v="2"]) .tiles > li > a .bg-accent { background: var(--tile-ink); color: #fff; }
+:is([data-v="1"], [data-v="2"]) .tiles > li > a .bg-track { background: rgb(255 255 255 / .55); }
+:is([data-v="1"], [data-v="2"]) .tiles > li > a .border-line { border-color: color-mix(in oklab, var(--tile-ink) 30%, transparent); background: rgb(255 255 255 / .45); }
+/* Альбом исходника: плитки игр — глянцевые пастельные подушки, кадр жеста — пастельное кольцо (снаружи 30 = кадр 20 + кольцо 10). */
+:is([data-v="1"], [data-v="2"]) .viewer-frame { box-shadow: 0 0 0 1px rgb(255 255 255 / .9), 0 0 0 10px color-mix(in oklab, var(--plush-a) 45%, rgb(255 255 255 / .35)), 0 0 0 11px rgb(255 255 255 / .7), 0 12px 16px -12px rgb(60 50 120 / .4); }
+:is([data-v="1"], [data-v="2"]) .station-tile { --glass-tint: var(--pad, var(--plush-a)); border: 0; }
+
+/* Пробный урок на «Учиться»: панели пастели своего тона (детям — розовая, взрослым — сиреневая), мягкий блик сверху слева,
+   текст и кнопки — глубоким тоном панели, как у карточек курсов. */
+.trial-panel { --tile: var(--plush-a, var(--color-stage)); color: var(--tone-ink, var(--color-ink));
+  background: radial-gradient(120% 80% at 18% 0%, rgb(255 255 255 / .6), transparent 55%), color-mix(in oklab, var(--tile) 62%, white);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 24px 40px -30px rgb(29 28 26 / .45); }
+.trial-panel[data-tone="c"] { --tile: var(--plush-c, var(--color-stage-deep)); }
+/* Подложки вариантов, кружков и фишек: на пастельной плашке — белые, в белом окне упражнения — светлым тоном плашки. */
+.trial-panel { --well: rgb(255 255 255 / .8); --well-on: #fff; }
+/* Окно упражнения — белое (заказчик 2026-11-20); тон плашки остаётся в тексте, кнопках и подложках. */
+.trial-dialog .trial-panel { background: var(--color-surface, #fff); box-shadow: 0 32px 64px -32px rgb(29 28 26 / .5);
+  --well: color-mix(in oklab, var(--tile) 26%, white); --well-on: color-mix(in oklab, var(--tile) 14%, white); }
+/* Окно мини-упражнения: появляется снизу с лёгким увеличением; страница под ним не прокручивается. */
+html:has(.trial-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
-  .balloon { top: 100%; animation: balloon-rise var(--dur, 9s) linear var(--delay, 0s) infinite both; }
-  .balloon > .balloon-sway { animation: balloon-sway 3.2s ease-in-out infinite alternate; }
-  .balloon-pop { animation: balloon-pop .45s var(--ease-out-soft) forwards; }
-  .memory-card { transition: rotate .45s cubic-bezier(.2, .8, .2, 1); }
-  .story-walk { transition: left .9s cubic-bezier(.4, 0, .2, 1); }
+  .trial-dialog[open] { animation: trial-in .4s cubic-bezier(.16, 1, .3, 1); }
+  .trial-dialog[open]::backdrop { animation: trial-fade .3s ease-out; }
 }
-/* Без анимации шарики висят в небе на месте; с анимацией — поднимаются от нижнего края неба за верхний (cqh — высота неба). */
-:where(.balloon) { top: 22%; }
-@keyframes balloon-rise { from { translate: 0 0; } to { translate: 0 calc(-100cqh - 100%); } }
-@keyframes balloon-sway { from { rotate: -5deg; } to { rotate: 5deg; } }
-@keyframes balloon-pop { 40% { scale: 1.25; opacity: 1; } to { scale: 1.6; opacity: 0; } }
-.memory-card { transform-style: preserve-3d; }
-.memory-card[data-open="true"] { rotate: y 180deg; }
-.memory-face { backface-visibility: hidden; }
-.memory-front { rotate: y 180deg; }
+@keyframes trial-in { from { opacity: 0; translate: 0 16px; scale: .97; } }
+@keyframes trial-fade { from { opacity: 0; } }
+/* Сцена мишки: панель мягкой пастели. */
+.hello-panel { background: linear-gradient(135deg, var(--color-stage) 0%, color-mix(in oklab, var(--plush-b, var(--color-stage-deep)) 35%, var(--color-stage)) 100%); }
+
+/* Цвет текста карточек — глубокий тон своей плашки (не чёрный): розовая — сливово-розовый, голубая — синий,
+   жёлтая — тёмная охра; контраст с пастелью от 6:1, белого текста на кнопке этого тона — от 8:1. */
+:is([data-v="1"], [data-v="2"]) { --ink-a: #7A2E4F; --ink-b: #1F4E7A; --ink-c: #4E3373; --ink-d: #5E4410; }
+/* Тон элемента (data-tone a…d) — глубокий оттенок его плашки для текста и значков. Где --ink-* не заданы (вариант 2), --tone-ink недействителен и берётся запасной цвет. */
+[data-tone="a"] { --tone-ink: var(--ink-a); --tone-fg: var(--plush-fg-a); }
+[data-tone="b"] { --tone-ink: var(--ink-b); --tone-fg: var(--plush-fg-b); }
+[data-tone="c"] { --tone-ink: var(--ink-c); --tone-fg: var(--plush-fg-c); }
+[data-tone="d"] { --tone-ink: var(--ink-d); --tone-fg: var(--plush-fg-d); }
+/* Плашки в играх и альбоме (заказчик 2026-11-19: «оттенок иконок и текста гармоничный»): значки и подписи — тоном своей плашки. */
+:is([data-v="1"], [data-v="2"]) :is(.station-tile, .plush-pad[data-tone]) { color: var(--tone-ink); }
+:is([data-v="1"], [data-v="2"]) .topic-card { color: var(--tone-ink); --btn-bg: var(--tone-ink); }
+:is([data-v="1"], [data-v="2"]) .block-card { color: var(--tone-ink); --btn-bg: var(--tone-ink); }
+
+/* Детский шрифт — M PLUS Rounded 1c (мягкий, скруглённый, OFL): детские карточки «Учиться» и текст детского мира.
+   Пушистые заголовки — шрифтом Fluffy Pink Caps; цифры и подписи — этим. */
+:is([data-v="1"], [data-v="2"]) .kid-font,
+:is([data-v="1"], [data-v="2"]) .kid-font :is(.font-display, .font-sans),
+:is([data-v="1"], [data-v="2"]) .kids-world,
+:is([data-v="1"], [data-v="2"]) .kids-world :is(.font-display, .font-sans) { font-family: var(--font-kids), var(--font-sans); }
+:is([data-v="1"], [data-v="2"]) .kid-font :is(.card-num, .card-head) { font-weight: 800; letter-spacing: -0.02em; }
+
+/* Пропорция карточки блока — как у плашки, во всех вариантах: композиция одна, меняется материал. */
+.block-card { aspect-ratio: 391 / 444; }
+:is([data-v="1"], [data-v="2"]) .plush-pad.block-card { box-shadow: none; }
+:is([data-v="1"], [data-v="2"]) .plush-pad.block-card::before { background-image: var(--t-card); }
+/* ── Глянец варианта 1 (бывший вариант 4 «Глянец», 2026-11-19): пушистые буквы, а все плашки — гладкий глянец той же пастели.
+   Как надутая игрушка: блик сверху слева, мягкая тень снизу, светлый внутренний кант. Картинок меха нет
+   (заказчик 2026-11-19 попробовал мех варианта 3 на плашках — «верни как было»). */
+:is([data-v="1"], [data-v="2"]) :is(.plush-pad, .plush-pad.rounded-full, .plush-pad.block-card)::before { --glass-tint: var(--pad, var(--plush-a)); border-radius: inherit; }
+:is([data-v="1"], [data-v="2"]) .plush-pad:not(.rounded-full, .block-card) { aspect-ratio: auto; }
+/* Рамка видео в варианте 1 — гладкое глянцевое кольцо 14 px (заказчик 2026-11-19: пушистую вернуть обратно, меховую из плашки — «грязно»);
+   радиусы по правилу вложенности: снаружи 30 = кадр 16 + кольцо 14. */
+:is([data-v="1"], [data-v="2"]) .fluffy { width: auto; margin: 14px; }
+:is([data-v="1"], [data-v="2"]) .fluffy::after {
+  inset: -14px; border-radius: 30px; border: 14px solid transparent;
+  background: linear-gradient(150deg, rgb(255 255 255 / .85), rgb(255 255 255 / .2) 45%, rgb(255 255 255 / .45)) border-box,
+    color-mix(in oklab, var(--fluff, var(--plush-a)) 45%, transparent) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+}
+:is([data-v="1"], [data-v="2"]) .fluffy > * { border-radius: 16px; box-shadow: inset 0 2px 10px rgb(29 28 26 / .22); }
+
+
+/* Перетаскивание в играх (components/drag.ts): карточка едет за пальцем над остальными, цель обводится акцентом. */
+[data-dragging] { position: relative; z-index: 30; scale: 1.06; cursor: grabbing; transition: none !important;
+  box-shadow: 0 28px 44px -22px rgb(29 28 26 / .5); }
+[data-drop-over] { outline: 4px solid var(--color-accent); outline-offset: 4px; }
+
+
+/* ── Liquid glass — весь глянец варианта 1 (заказчик 2026-11-29, референсы: матовые стеклянные панели на пастельном фоне).
+   За стеклом должно что-то быть: под страницей — мягкие пастельные пятна тонов бренда (розовый, голубой, сиреневый, жёлтый),
+   поверх — полупрозрачное тонированное стекло с размытием, светлым бликом по верхнему краю и тонким белым кантом, тень мягкая.
+   Тон стекла — --glass-tint (пастель плашки); текст на стекле — глубоким тоном той же плашки, контраст как на пастели. */
+:is([data-v="1"], [data-v="2"]) body { background: #F5F3FA; }
+:is([data-v="1"], [data-v="2"]) body::before {
+  content: ""; position: fixed; inset: -12%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 32% at 10% 14%, rgb(232 185 200 / .62), transparent 70%),
+    radial-gradient(36% 30% at 90% 10%, rgb(175 203 230 / .7), transparent 70%),
+    radial-gradient(44% 38% at 80% 76%, rgb(205 184 220 / .6), transparent 70%),
+    radial-gradient(34% 30% at 16% 84%, rgb(241 222 156 / .45), transparent 70%),
+    radial-gradient(30% 26% at 50% 48%, rgb(255 255 255 / .8), transparent 70%);
+  filter: blur(48px);
+}
+:is([data-v="1"], [data-v="2"]) :is(.tiles > li > a, .station-tile, .trial-panel, .hello-panel),
+:is([data-v="1"], [data-v="2"]) :is(.plush-pad, .plush-pad.rounded-full, .plush-pad.block-card)::before {
+  /* Материал (правки 2026-11-29): чёткая светлая кромка сверху, небольшой градиент сверху вниз, мягкая тень только снизу —
+     без размытого ореола вокруг плашки. */
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .42) 0%, rgb(255 255 255 / .12) 55%, rgb(255 255 255 / 0) 100%),
+    color-mix(in oklab, var(--glass-tint, #fff) 62%, rgb(255 255 255 / .35));
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / .95), inset 0 0 0 1px rgb(255 255 255 / .45),
+    inset 0 -1px 0 color-mix(in oklab, var(--glass-tint, #fff) 70%, rgb(29 28 26 / .25)),
+    0 1px 2px rgb(29 28 26 / .06), 0 10px 14px -12px rgb(60 50 120 / .38);
+}
+:is([data-v="1"], [data-v="2"]) .tiles > li > a:hover { box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .95), inset 0 0 0 1px rgb(255 255 255 / .5),
+  inset 0 -1px 0 color-mix(in oklab, var(--glass-tint, #fff) 70%, rgb(29 28 26 / .25)), 0 2px 3px rgb(29 28 26 / .07), 0 14px 18px -12px rgb(60 50 120 / .42); }
+:is([data-v="1"], [data-v="2"]) .trial-panel { --glass-tint: var(--tile); }
+/* Своя тень у карточек тем (Tailwind, размытая) — в стекле лишняя: тень даёт материал. */
+:is([data-v="1"], [data-v="2"]) .plush-pad.topic-card { box-shadow: none; }
+/* Всплывающие окна — светлые (заказчик 2026-11-29): окно упражнения белое, без стекла и пастели. */
+:is([data-v="1"], [data-v="2"]) .trial-dialog .trial-panel { background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .9), 0 32px 64px -32px rgb(29 28 26 / .4); }
+:is([data-v="1"], [data-v="2"]) .hello-panel { --glass-tint: var(--plush-b); }
+/* Нет поддержки размытия — стекло плотнее, чтобы текст читался. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is([data-v="1"], [data-v="2"]) :is(.tiles > li > a, .station-tile, .trial-panel, .hello-panel),
+  :is([data-v="1"], [data-v="2"]) :is(.plush-pad, .plush-pad.rounded-full, .plush-pad.block-card)::before {
+    background: color-mix(in oklab, var(--glass-tint, #fff) 70%, white);
+  }
+}
+
+/* Названия на стеклянных плашках взрослых — надутые глянцевые буквы, как на референсе «Reels» (заказчик 2026-11-29), в тоне своей плашки.
+   Круглый жирный шрифт; заливка — глубокий тон плашки с лёгким внутренним бликом сверху, тень 1 px без размытия (правки 2026-11-29:
+   без свечения, текст чёткий и контрастный); белого блика нет (заказчик 2026-11-29: «оставь мягкость шрифта, убери белый блик»). Объём — через filter
+   (text-shadow перекрыл бы заливку, обрезанную по буквам). Крупный жирный текст — контраст от 3:1. Только вариант 1. */
+:is([data-v="1"], [data-v="2"]) .puffy {
+  position: relative; display: block; font-family: var(--font-kids), var(--font-plush), var(--font-display); font-weight: 800;
+  font-size: clamp(20px, 1.55vw, 24px); line-height: 1.12; letter-spacing: -0.01em; hyphens: auto; overflow-wrap: break-word; color: var(--tile-ink);
+  /* Текст отдельно от поверхности (правки 2026-11-29): заливка — глубокий тон плашки, сверху на строку лёгкий внутренний блик;
+     тень — 1 px без размытия. Контраст с пастельным стеклом как у обычного текста (от 6:1). */
+  background: linear-gradient(180deg, color-mix(in oklch, var(--tile-ink) 78%, white) 0%, var(--tile-ink) 45%) 0 0 / 100% 1.12em repeat-y;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 color-mix(in oklch, var(--tile-ink) 22%, transparent));
+}
+:is([data-v="1"], [data-v="2"]) .all-words .puffy { font-size: clamp(24px, 2.2vw, 30px); }
+/* Заголовки «Для взрослых» на плашках «Обучения» — кегль заголовка, без переносов. */
+:is([data-v="1"], [data-v="2"]) .puffy.puffy-lg { display: inline-block; font-size: 1em; line-height: 1.12; hyphens: manual; white-space: nowrap; }
+
+/* ── Вариант 2: надутый глянцевый пластик — Inflated Glossy 3D / Puffy Jelly (заказчик 2026-11-29; референс материала —
+   надутые буквы «Reels» и розовая глянцевая плашка, форма не копируется). Структура, сетка и размеры — как в варианте 1, меняется материал.
+   Форма — подушка (второй круг 2026-11-29, «сделай выпуклыми как здесь»): середина почти плоская, края скругляются вниз и темнеют,
+   нижний скат толще, светлый обод по верхнему скату; блики — искра у правого верхнего угла и отблеск по правому скату. Скаты и тень —
+   насыщенным тоном самой плашки, без серого и тёмного («убери грязную тень»). Без стекла и размытия. Тон — --glass-tint (пастель плашки), глубокий — --tile-ink / --tone-ink.
+   Пастель мягкая, как на референсе (хрома ×1,12). Цвета через oklch(from …): Chrome 119+, Safari 16.4+, Firefox 128+. */
+[data-v="2"] :is(.tiles > li > a, .station-tile, .trial-panel, .hello-panel),
+[data-v="2"] :is(.plush-pad, .plush-pad.rounded-full, .plush-pad.block-card)::before {
+  --j: var(--glass-tint, var(--plush-a));
+  --j-ink: var(--tile-ink, var(--tone-ink, var(--ink-c)));
+  --j-face: oklch(from var(--j) calc(l + 0.01) calc(c * 1.12) h);
+  /* Скаты — чистый насыщенный тон плашки, а не тёмный приглушённый (заказчик 2026-11-29: «убери грязную тень»). */
+  --j-edge: oklch(from var(--j) calc(l - 0.1) calc(c * 1.9) h);
+  --j-drop: 0 10px 16px -8px oklch(from var(--j) calc(l - 0.12) calc(c * 1.8) h / .55);
+  --j-shadow:
+    inset 0 2px 2px -1px rgb(255 255 255 / .95),
+    inset 0 7px 8px -5px rgb(255 255 255 / .55),
+    inset 0 -24px 22px -12px oklch(from var(--j-edge) l c h / .85),
+    inset 22px 0 22px -12px oklch(from var(--j-edge) l c h / .7),
+    inset -20px 0 22px -12px oklch(from var(--j-edge) l c h / .6),
+    var(--j-drop);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background:
+    radial-gradient(5.5% 8.5% at 90% 17%, rgb(255 255 255 / .95), rgb(255 255 255 / .45) 55%, rgb(255 255 255 / 0) 85%),
+    radial-gradient(2.4% 22% at 97.2% 48%, rgb(255 255 255 / .6), rgb(255 255 255 / 0) 85%),
+    radial-gradient(18% 6% at 84% 91%, rgb(255 255 255 / .4), rgb(255 255 255 / 0) 80%),
+    linear-gradient(180deg, rgb(255 255 255 / .38) 0, rgb(255 255 255 / 0) 9%),
+    radial-gradient(130% 110% at 52% 42%, oklch(from var(--j-edge) l c h / 0) 60%, oklch(from var(--j-edge) l c h / .25) 100%),
+    var(--j-face);
+  box-shadow: var(--j-shadow);
+}
+/* Наведение: плашка чуть приподнимается, тень длиннее (правило варианта 1 для наведения сильнее по специфичности — перекрываем). */
+[data-v="2"] .tiles > li > a:hover { --j-drop: 0 14px 20px -8px oklch(from var(--j) calc(l - 0.12) calc(c * 1.8) h / .6); box-shadow: var(--j-shadow); }
+/* Окно упражнения остаётся белым (у правила окна специфичность выше — оно и так сильнее). */
+/* Шкала прогресса — шов-канавка, как на референсе: тёмная линия, над ней тень, под ней светлая припухшая губа. */
+[data-v="2"] .tiles > li > a .bg-track { height: 4px; background: oklch(from var(--tile) calc(l - 0.36) calc(c * 1.7) h / .8);
+  box-shadow: 0 -2px 2px oklch(from var(--tile) calc(l - 0.18) calc(c * 1.5) h / .55), 0 -7px 9px -2px oklch(from var(--tile) calc(l - 0.1) calc(c * 1.4) h / .45),
+    0 4px 2px rgb(255 255 255 / .9), 0 6px 4px rgb(255 255 255 / .35), 0 12px 12px -4px oklch(from var(--tile) calc(l - 0.1) calc(c * 1.3) h / .4); }
+/* Названия — чёткие и контрастные: сплошной глубокий тон плашки, без градиента и тени (надутая — плашка, не текст). */
+[data-v="2"] .puffy { background: none; -webkit-text-fill-color: currentColor; color: var(--tile-ink, currentColor); filter: none; }
+/* Кольцо рамки видео — тот же пластик, без размытия. */
+[data-v="2"] .fluffy::after {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background:
+    radial-gradient(40% 10% at 34% 4%, rgb(255 255 255 / .9), rgb(255 255 255 / 0) 75%) border-box,
+    radial-gradient(4% 8% at 92% 8%, rgb(255 255 255 / .9), rgb(255 255 255 / 0) 80%) border-box,
+    radial-gradient(115% 120% at 46% 28%, oklch(from var(--fluff, var(--plush-a)) calc(l + 0.06) calc(c * 0.9) h) 0%,
+      oklch(from var(--fluff, var(--plush-a)) l calc(c * 1.75) h) 45%, oklch(from var(--fluff, var(--plush-a)) calc(l - 0.1) calc(c * 1.9) h) 100%) border-box;
+}

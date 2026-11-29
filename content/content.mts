@@ -5,6 +5,7 @@
 // Алфавит — letters.mts, «Детям» — kids.mts, сферы жизни взрослых — spheres.mts; здесь всё собирается в общие списки.
 import { alphabetLessons, alphabetTopic, kidsAlphabetLessons, kidsAlphabetTopics, letterSigns } from "./letters.mts";
 import { kidsLessons, kidsSigns, kidsTopics } from "./kids.mts";
+import { colorSigns, numberColorCategories, numberColorLessons, numberColorTopics, numberSigns } from "./numbers-colors.mts";
 import { sphereCategories, sphereSigns } from "./spheres.mts";
 
 export type SignInput = {
@@ -36,6 +37,7 @@ export const categories = [
   { slug: "semya", title: "Семья" },
   { slug: "mesta", title: "Места" },
   ...sphereCategories,
+  ...numberColorCategories,
   { slug: "alfavit", title: "Алфавит" },
 ];
 
@@ -45,7 +47,9 @@ export const topics = [
   { slug: "voprosy-i-otvety", title: "Вопросы и ответы", description: "Кто, что, где, когда — и как на это ответить.", status: "soon", direction: "adults" },
   { slug: "dialogi", title: "Диалоги и реальные ситуации", description: "Разговор в магазине, на работе, в гостях.", status: "soon", direction: "adults" },
   alphabetTopic,
-  ...kidsTopics,
+  ...kidsTopics.filter((t) => t.status === "open"),
+  ...numberColorTopics,
+  ...kidsTopics.filter((t) => t.status !== "open"),
   ...kidsAlphabetTopics,
 ] as const;
 
@@ -60,6 +64,7 @@ export const lessons = [
     signs: ["slyshat", "zhestovyj-yazyk", "drug", "semya", "uchitsya", "rabota", "otkuda", "gorod"] },
   ...alphabetLessons,
   ...kidsLessons,
+  ...numberColorLessons,
   ...kidsAlphabetLessons,
 ];
 
@@ -310,4 +315,4 @@ const dictionarySigns: SignInput[] = ([
   ["adres", "Адрес", "mesta", "2023/10/Adres.mp4", "/topics/gorod-i-transport/adres/", "Адрес — где живёт человек или находится место.", "object", { also: ["gorod"] }],
 ] satisfies Row[]).map(([slug, title, category, video, source, meaning, kind, extra]) => ({ slug, title, category, video, source, meaning, kind, ...extra }));
 
-export const signs: SignInput[] = [...lessonSigns, ...dictionarySigns, ...letterSigns, ...kidsSigns, ...sphereSigns];
+export const signs: SignInput[] = [...lessonSigns, ...dictionarySigns, ...letterSigns, ...kidsSigns, ...sphereSigns, ...numberSigns, ...colorSigns];

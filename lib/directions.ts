@@ -3,6 +3,7 @@ import "server-only";
 import { demoVideos, signColumns, signJoins, toSign, toState, type Sign, type SignRow, type SignState } from "@/lib/data";
 import { sql } from "@/lib/db";
 import type { ExamSign } from "@/lib/exam";
+import { naturalOrder } from "@/lib/natural-order";
 
 // Три направления на одной базе жестов (ТЗ, п. 5–6): алфавит, взрослым, детям.
 
@@ -94,7 +95,7 @@ export async function getCategory(device: string | null, slug: string) {
              where sc.category = c.slug and s.kind <> 'letter') >= 4
       order by c.position limit 1`,
   ]);
-  const signs = rows.map(toItem);
+  const signs = naturalOrder(slug, rows.map(toItem));
   const pool: ExamSign[] = signs.map((s) => ({
     slug: s.slug, title: s.title, meaning: s.meaning, kind: s.kind,
     similar: similar.filter((x) => x.sign === s.slug).map((x) => x.other),

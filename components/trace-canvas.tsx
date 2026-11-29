@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 
 import { btn, Icon } from "@/components/ui";
-import { LETTERS, strokeMarks } from "@/lib/letters";
+import { LETTERS, MOVES, strokeMarks } from "@/lib/letters";
 import { checkStroke, type TraceReason } from "@/lib/trace";
 
 // Обведение печатной буквы пальцем, мышью или пером (раздел «Алфавит»). Проверка черты — lib/trace.ts.
@@ -12,7 +12,9 @@ import { checkStroke, type TraceReason } from "@/lib/trace";
 type Point = { x: number; y: number };
 type Props = { letter: string; onDone: () => void; onSkip?: () => void;
   /** Без кнопок «Показать» и «Очистить» — для живого примера на главной. */
-  compact?: boolean };
+  compact?: boolean;
+  /** move — нарисовать движение руки для буквы (MOVES), а не обвести её начертание. */
+  mode?: "letter" | "move" };
 
 const HINTS: Record<TraceReason, (n: number) => string> = {
   short: (n) => `Начните с точки ${n} и доведите до конца`,
@@ -37,11 +39,12 @@ function fadeOut(el: SVGPolylineElement | null) {
 /** Поле обведения буквы. Ширину задаёт родитель. onDone — один раз, когда пройдены все черты. */
 export function TraceCanvas(props: Props) {
   // Новая буква — чистое поле: состояние сбрасывает ключ.
-  return <Trace key={props.letter} {...props} />;
+  return <Trace key={`${props.mode ?? "letter"}-${props.letter}`} {...props} />;
 }
 
-function Trace({ letter, onDone, onSkip, compact = false }: Props) {
-  const strokes = LETTERS[letter];
+function Trace({ letter, onDone, onSkip, compact = false, mode = "letter" }: Props) {
+  const motion = mode === "move";
+  const strokes = motion ? MOVES[letter] : LETTERS[letter];
   const marks = useMemo(() => strokeMarks(strokes), [strokes]);
   const reduced = useSyncExternalStore(subscribe, () => matchMedia(REDUCED).matches, () => false);
   const [current, setCurrent] = useState(0);
@@ -119,19 +122,25 @@ function Trace({ letter, onDone, onSkip, compact = false }: Props) {
         ref={svg}
         viewBox="0 0 100 140"
         role="img"
-        aria-label={done ? `Буква ${letter} обведена` : `Обведите букву ${letter}: черта ${current + 1} из ${strokes.length}`}
+        aria-label={motion ? (done ? `Движение буквы ${letter} нарисовано` : `Нарисуйте движение руки для буквы ${letter}`)
+          : done ? `Буква ${letter} обведена` : `Обведите букву ${letter}: черта ${current + 1} из ${strokes.length}`}
         className="block h-auto w-full cursor-crosshair touch-none rounded-[14px] border border-line bg-surface select-none"
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={() => { points.current = null; setTrail(null); }}
       >
-        {/* Направляющие: верх заглавных, линия строчных, базовая. */}
-        <g stroke="var(--color-line)" strokeWidth="0.5">
-          <line x1="0" x2="100" y1="20" y2="20" />
-          <line x1="0" x2="100" y1="55" y2="55" strokeDasharray="2 2" />
-          <line x1="0" x2="100" y1="120" y2="120" />
-        </g>
+        {motion ? (
+          // Буква бледно на фоне — чтобы путь руки связывался с ней; линий прописи нет.
+          <text x="50" y="108" textAnchor="middle" fontSize="110" fontWeight="600" fill="var(--color-track)" className="font-display">{letter}</text>
+        ) : (
+          /* Направляющие: верх заглавных, линия строчных, базовая. */
+          <g stroke="var(--color-line)" strokeWidth="0.5">
+            <line x1="0" x2="100" y1="20" y2="20" />
+            <line x1="0" x2="100" y1="55" y2="55" strokeDasharray="2 2" />
+            <line x1="0" x2="100" y1="120" y2="120" />
+          </g>
+        )}
 
         {/* Образец, поверх — пройденные черты акцентом (отдельным слоем, чтобы стыки не перекрывал образец). */}
         <g fill="none" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round">
@@ -171,12 +180,12 @@ function Trace({ letter, onDone, onSkip, compact = false }: Props) {
       </svg>
 
       <p aria-live="polite" className={`mt-3 min-h-11 rounded-md px-4 py-2.5 text-[17px] ${done ? "bg-accent-soft font-semibold text-accent" : hint ? "bg-warn-soft" : "text-muted"}`}>
-        {done ? `Готово! Буква ${letter} обведена.` : hint || `Ведите от точки ${current + 1} по стрелке`}
+        {done ? (motion ? `Готово! Так движется рука в букве ${letter}.` : `Готово! Буква ${letter} обведена.`) : hint || (motion ? "Посмотри жест и веди от точки по стрелке" : `Ведите от точки ${current + 1} по стрелке`)}
       </p>
 
       {!compact && <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" className={btn.soft} onClick={() => { setHint(""); setDemo((n) => n + 1); }}>
-          <Icon name="play" /> Показать, как писать
+          <Icon name="play" /> {motion ? "Показать движение" : "Показать, как писать"}
         </button>
         <button type="button" className={btn.soft} onClick={clear}>
           <Icon name="replay" /> Очистить

@@ -3,9 +3,10 @@ import Link from "next/link";
 
 import { Stars } from "@/components/kids-album";
 import { Arrow, ButtonLink } from "@/components/ui";
+import { advise } from "@/lib/advice";
 import { getLearnHome } from "@/lib/data";
 import { currentDevice } from "@/lib/device-server";
-import { getAlphabet, getKids, getProgressExtras, type Status } from "@/lib/directions";
+import { getAlphabet, getKids, getLibrary, getProgressExtras, type Status } from "@/lib/directions";
 import { plural } from "@/lib/plural";
 
 export const metadata: Metadata = { title: "Прогресс" };
@@ -16,14 +17,19 @@ const LETTER: Record<Status, string> = {
   review: "bg-warn-soft text-ink ring-[1.5px] ring-ink ring-inset",
 };
 
-// Кабинет первой версии (ТЗ, п. 7): что пройдено, результаты экзаменов, слабые места. Всё — по этому устройству.
+// Кабинет (ТЗ, п. 7; договор, п. 3): советы, что пройдено, результаты экзаменов, слабые места. Всё — по этому устройству.
 export default async function ProgressPage() {
   const device = await currentDevice();
-  const [alphabet, { topics }, kids, { weak, exams }] = await Promise.all([
-    getAlphabet(device), getLearnHome(device), getKids(device), getProgressExtras(device),
+  const [alphabet, { topics, dueCount }, kids, { weak, exams }, { categories }] = await Promise.all([
+    getAlphabet(device), getLearnHome(device), getKids(device), getProgressExtras(device), getLibrary(device),
   ]);
   const letters = alphabet.flatMap((g) => g.letters);
   const course = topics.flatMap((t) => t.lessons);
+  const next = course.find((l) => !l.completed);
+  const tips = advise({
+    exams, categories, dueCount, fadingLetters: letters.filter((l) => l.status === "review").map((l) => l.title),
+    nextLesson: next ? { slug: next.slug, title: next.title } : null,
+  });
 
   return (
     <div className="grid gap-16 pt-4 md:gap-20">
@@ -31,6 +37,24 @@ export default async function ProgressPage() {
         <h1 className="m-0 font-display text-[clamp(36px,5vw,64px)] leading-none font-semibold tracking-[-0.035em]">Прогресс</h1>
         <p className="m-0 max-w-[52ch] text-ink-2">Сохраняется на этом устройстве.</p>
       </header>
+
+      {/* Советы — главное на странице: что сделать дальше. Первый крупнее, остальные тише. */}
+      {tips.length > 0 && (
+        <section aria-labelledby="tips" className="grid gap-2">
+          <h2 id="tips" className="m-0 font-display text-[28px] font-semibold tracking-[-0.02em]">Советы</h2>
+          <ol className="m-0 grid list-none p-0">
+            {tips.map((t, i) => (
+              <li key={t.href} className={`grid items-center gap-x-10 gap-y-3 border-line py-5 sm:grid-cols-[minmax(0,1fr)_auto] ${i ? "border-t" : ""}`}>
+                <div className="grid gap-1">
+                  <p className={`m-0 font-display font-semibold tracking-[-0.02em] text-balance ${i === 0 ? "text-[clamp(24px,2.4vw,30px)] leading-tight" : "text-[21px] leading-snug"}`}>{t.title}</p>
+                  <p className="m-0 text-ink-2">{t.text}</p>
+                </div>
+                <ButtonLink href={t.href} variant={i === 0 ? "primary" : "ghost"} className="justify-self-start sm:justify-self-end">{t.action} <Arrow /></ButtonLink>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section aria-labelledby="letters" className="grid gap-5">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">

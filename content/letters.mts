@@ -65,10 +65,16 @@ export const kidsAlphabetTopics = alphabetLessons.map((g) => ({
 
 const KIDS_ALPHABET_STATIONS = [
   { kind: "trace", title: "Обведи букву", summary: "Обведи заглавную и строчную." },
+  // Только в группах, где есть буквы с движением руки (договор, п. 3, Блок 1: «рисование движений к буквам»; 2026-11-20).
+  { kind: "move", title: "Нарисуй движение", summary: "Посмотри, как движется рука, и нарисуй этот путь." },
   { kind: "choose", title: "Найди букву", summary: "Посмотри жест и выбери букву." },
   { kind: "show", title: "Покажи букву", summary: "Покажи букву рукой и получи звёзды." },
 ];
 
-export const kidsAlphabetLessons = kidsAlphabetTopics.flatMap((t, i) => KIDS_ALPHABET_STATIONS.map((s) => ({
-  slug: `${t.slug}-${s.kind}`, topic: t.slug, title: s.title, summary: s.summary, kind: s.kind, signs: alphabetLessons[i].signs,
-})));
+// Буквы, у которых жест — с движением руки; траектории для рисования — lib/letters.ts, MOVES (черновик до проверки специалистом).
+const MOVING = ["bukva-yo", "bukva-z", "bukva-j", "bukva-c", "bukva-shch", "bukva-tverdyj-znak"];
+
+export const kidsAlphabetLessons = kidsAlphabetTopics.flatMap((t, i) => KIDS_ALPHABET_STATIONS
+  .map((s) => ({ ...s, signs: s.kind === "move" ? alphabetLessons[i].signs.filter((x) => MOVING.includes(x)) : alphabetLessons[i].signs }))
+  .filter((s) => s.signs.length > 0)
+  .map((s) => ({ slug: `${t.slug}-${s.kind}`, topic: t.slug, title: s.title, summary: s.summary, kind: s.kind, signs: s.signs })));

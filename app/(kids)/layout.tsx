@@ -1,8 +1,9 @@
 import Link from "next/link";
 
+import { FriendBear } from "@/components/friend";
 import { AgeChip, AgePicker } from "@/components/kids-age";
 import { Icon, PavMark } from "@/components/ui";
-import { currentAge, currentDevice } from "@/lib/device-server";
+import { currentAge, currentDevice, currentWear } from "@/lib/device-server";
 import { getStarBank } from "@/lib/directions";
 import { plural } from "@/lib/plural";
 
@@ -11,19 +12,24 @@ import { plural } from "@/lib/plural";
 export default async function KidsLayout({ children }: { children: React.ReactNode }) {
   const [age, device] = await Promise.all([currentAge(), currentDevice()]);
   const bank = age ? await getStarBank(device) : 0;
+  const wear = await currentWear(bank);
   return (
     <>
       <header className="shell flex min-h-[76px] items-center justify-between gap-3 max-md:min-h-[64px] sm:gap-6">
-        <Link href="/kids" className="flex items-end gap-2.5" aria-label="Детский альбом">
-          <PavMark />
+        <Link href="/kids" className="flex items-center gap-2.5" aria-label="Детский альбом">
+          {/* На телефоне знак ниже: в шапке ещё копилка с мишкой, возраст и выход. */}
+          <PavMark className="max-sm:h-11 max-sm:w-auto" />
           <span className="rounded-full bg-track px-2.5 py-1 text-[13px] leading-none font-semibold text-ink max-sm:hidden">Детям</span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
           {age && (
             <>
-              <span aria-label={`В копилке ${bank} ${plural(bank, ["звезда", "звезды", "звёзд"])}`} className="inline-flex min-h-14 items-center gap-1.5 px-2 font-display text-xl font-semibold text-star-ink tabular-nums">
+              {/* Копилка и мишка — одна кнопка: звёзды открывают его вещи (договор, п. 3: аватар и инвентарь). */}
+              <Link href="/kids/friend" aria-label={`В копилке ${bank} ${plural(bank, ["звезда", "звезды", "звёзд"])}. Мой мишка`}
+                className="inline-flex min-h-14 items-center gap-1.5 rounded-full pr-1 pl-2 font-display text-xl font-semibold text-star-ink tabular-nums transition-colors hover:bg-track">
                 <span className="inline-flex text-star"><Icon name="star-fill" size={22} /></span>{bank}
-              </span>
+                <FriendBear wear={wear} className="ml-1 w-10 max-[379px]:hidden" />
+              </Link>
               <AgeChip age={age} />
             </>
           )}
@@ -32,7 +38,7 @@ export default async function KidsLayout({ children }: { children: React.ReactNo
           </Link>
         </div>
       </header>
-      <main className="shell pt-2 pb-20">{age ? children : <AgePicker />}</main>
+      <main className="kids-world shell pt-2 pb-20">{age ? children : <AgePicker />}</main>
     </>
   );
 }

@@ -22,3 +22,16 @@ next-env.d.ts
 .impeccable/review/
 .impeccable/live/
 .impeccable/hook.cache.json
+/Платформа/
+
+# PNG-оригиналы букв, цифр и логотипов (2026-11-20): резерв, в работе — WebP без потерь
+/archive/
+
+# Скриншоты для показа: в кадрах демо-ролики surdo.media — не публиковать
+/screenshots/
+
+# Архив заказчика с пушистыми шрифтами (2026-11-29, 180 МБ — больше лимита GitHub): на сайте только public/fonts/FluffyPastel-Regular.woff2
+/fluffy-fonts.zip
+
+# кэш Python (design/fluffy-font-fix.py)
+__pycache__/

@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { NEW_GAMES, parseVariant, VARIANT_COOKIE, VARIANTS, type Variant } from "@/lib/variant";
+import { parseVariant, VARIANT_COOKIE, VARIANTS, type Variant } from "@/lib/variant";
 
 // Кнопка «Варианты» слева снизу (решение 2026-11-10): заказчик переключает макет и сравнивает.
 // Вариант виден сразу — data-v на <html> (стили); затем refresh: детский альбом меняет раскладку на сервере.
@@ -42,11 +42,11 @@ export function VariantSwitch() {
   return (
     <div ref={panel} className="variant-switch fixed left-3 z-50 bottom-[calc(12px+env(safe-area-inset-bottom))] md:left-4 md:bottom-[calc(16px+env(safe-area-inset-bottom))]">
       {open && (
-        <div id="variants" role="dialog" aria-label="Варианты макета" className="anim-pop mb-2 grid w-[min(320px,calc(100vw-24px))] gap-1 rounded-[20px] bg-ink p-2 text-paper shadow-[0_24px_48px_-20px_rgba(29,28,26,0.6)]">
-          <p className="m-0 px-3 pt-2 pb-1 text-[13px] text-paper/70">Варианты макета</p>
+        <div id="variants" role="dialog" aria-label="Варианты макета" className="anim-pop mb-2 grid w-[min(320px,calc(100vw-24px))] gap-1 rounded-[20px] bg-white/90 p-2 text-ink shadow-[inset_0_0_0_1px_rgb(255_255_255/0.8),0_24px_48px_-20px_rgba(29,28,26,0.35)] ring-1 ring-ink/8 backdrop-blur-xl">
+          <p className="m-0 px-3 pt-2 pb-1 text-[13px] text-muted">Варианты макета</p>
           {VARIANTS.map((o) => (
             <button key={o.v} type="button" aria-pressed={v === o.v} onClick={() => choose(o.v)}
-              className="grid min-h-14 grid-cols-[32px_minmax(0,1fr)] items-center gap-3 rounded-[14px] px-3 py-2 text-left transition-colors hover:bg-paper/10 aria-pressed:bg-paper aria-pressed:text-ink">
+              className="grid min-h-14 grid-cols-[32px_minmax(0,1fr)] items-center gap-3 rounded-[14px] px-3 py-2 text-left transition-colors hover:bg-ink/5 aria-pressed:bg-accent-soft aria-pressed:text-accent-strong">
               <span className="font-display text-xl leading-none font-semibold tabular-nums">{o.v}</span>
               <span className="grid gap-0.5">
                 <span className="font-semibold leading-tight">{o.title}</span>
@@ -54,9 +54,6 @@ export function VariantSwitch() {
               </span>
             </button>
           ))}
-          <p className="m-0 px-3 pt-2 pb-2 text-[13px] leading-snug text-paper/70">
-            Детские игры в вариантах 2 и 3: {Object.values(NEW_GAMES).map((g) => g.title).join(", ")}.
-          </p>
         </div>
       )}
       <button type="button" aria-expanded={open} aria-controls="variants" onClick={() => setOpen(!open)}

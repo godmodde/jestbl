@@ -330,7 +330,8 @@ export function HeroCollage({ signs }: { signs: Sign[] }) {
           </p>
         </div>
         <div className="anim-focus-in [--d:.46s] grid justify-items-start gap-3 max-md:justify-items-stretch max-md:text-center">
-          <Link href="/learn/zdorovaemsya" className="group press inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-accent px-7 sm:min-h-14 text-[17px] font-semibold text-white hover:bg-accent-strong hover:shadow-[0_18px_34px_-18px_rgba(24,76,61,0.7)]">
+          {/* В «Обучение», а не сразу в урок (заказчик 2026-11-20). */}
+          <Link href="/learn" className="group press inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-accent px-7 sm:min-h-14 text-[17px] font-semibold text-white hover:bg-accent-strong hover:shadow-[0_18px_34px_-18px_rgba(24,76,61,0.7)]">
             Начать первый урок <Arrow />
           </Link>
           <span className="text-[15px] text-muted">Можно с нуля · в своём темпе</span>

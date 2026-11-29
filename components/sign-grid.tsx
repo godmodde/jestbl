@@ -6,7 +6,7 @@ import type { Sign, SignState } from "@/lib/data";
 // Короткие карточки жестов: словарь и страница категории.
 export function SignGrid({ signs, showCategory = true }: { signs: (Sign & { state: SignState })[]; showCategory?: boolean }) {
   return (
-    <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
+    <ul className="tiles m-0 grid list-none gap-5 p-0 sm:grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
       {signs.map((s) => (
         <li key={s.slug}>
           <Link href={`/dictionary/${s.slug}`} className="grid h-full gap-1.5 rounded-md border border-line bg-surface p-4 transition-colors hover:border-ink">

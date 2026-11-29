@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { LETTERS, sampleStroke } from "./letters";
+import { LETTERS, MOVES, sampleStroke } from "./letters";
 import { checkStroke } from "./trace";
 
 const ALPHABET = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
@@ -55,5 +55,17 @@ describe("checkStroke", () => {
     expect(checkStroke([{ x: 60, y: 20 }, { x: 60, y: 120 }], d).reason).toBe("off-path");
     expect(checkStroke([{ x: 26, y: 60 }, { x: 26, y: 120 }], d).reason).toBe("short");
     expect(checkStroke([], d).reason).toBe("short");
+  });
+});
+
+// «Нарисуй движение» (детский алфавит): траектории — черновик, но поле и проверка должны работать как у букв.
+describe("движения букв", () => {
+  it("движение есть у Ё, З, Й, Ц, Щ, Ъ — в поле, рисуется по стрелке и не засчитывается задом наперёд", () => {
+    expect(Object.keys(MOVES).sort()).toEqual(["Ё", "З", "Й", "Ц", "Щ", "Ъ"].sort());
+    for (const [ch, strokes] of Object.entries(MOVES)) for (const d of strokes) {
+      for (const p of sampleStroke(d)) expect(p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 140, ch).toBe(true);
+      expect(checkStroke(noisy(d, 7), d).ok, ch).toBe(true);
+      expect(checkStroke(noisy(d, 7).reverse(), d).ok, `${ch} наоборот`).toBe(false);
+    }
   });
 });

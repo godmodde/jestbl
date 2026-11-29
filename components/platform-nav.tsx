@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 
 import { Icon } from "@/components/ui";
 
-// «Учиться» объединяет главный экран и направления: алфавит и взрослые — его разделы.
+// «Обучение» (до 2026-11-20 — «Учиться») объединяет главный экран и направления: алфавит и взрослые — его разделы.
 const ITEMS = [
-  { href: "/learn", label: "Учиться", icon: "learn" as const, also: ["/alphabet", "/adults"] },
+  { href: "/learn", label: "Обучение", icon: "learn" as const, also: ["/alphabet", "/adults"] },
   { href: "/dictionary", label: "Словарь", icon: "book" as const, also: [] },
   { href: "/review", label: "Повторение", icon: "cards" as const, also: [] },
   { href: "/progress", label: "Прогресс", icon: "progress" as const, also: [] },

@@ -11,7 +11,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <>
       <header className="shell flex min-h-[76px] items-center justify-between gap-6 max-md:min-h-[60px]">
-        <Logo />
+        {/* Меховой логотип и в платформе (заказчик 2026-11-20). */}
+        <Logo fluffy />
         <PlatformNav dueCount={due} />
       </header>
       <main className="shell pt-4 pb-28 md:pb-20">{children}</main>

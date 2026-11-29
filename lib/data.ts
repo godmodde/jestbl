@@ -2,6 +2,7 @@ import "server-only";
 
 import { buildPlan, type Step } from "@/lib/lesson-plan";
 import { sql } from "@/lib/db";
+import { naturalOrder } from "@/lib/natural-order";
 
 // Видео surdo.media — только для локального показа (docs/CHECKPOINT.md). Без флага везде заглушка.
 export const demoVideos = process.env.DEMO_VIDEOS === "surdo";
@@ -77,7 +78,9 @@ export async function searchSigns(device: string | null, opts: { q?: string; cat
       ${opts.kind ? sql`and s.kind = ${opts.kind}` : sql``}
       ${opts.category === "alfavit" ? sql`` : sql`and s.kind <> 'letter'`}
     order by ${opts.sort === "az" ? sql`s.sort_key` : sql`c.position, s.sort_key`}`;
-  return rows.map((r) => ({ ...toSign(r), state: toState(r) }));
+  const items = rows.map((r) => ({ ...toSign(r), state: toState(r) }));
+  // Цифры — от 1 до 10, если выбрана только эта категория и не сортировка «А–Я».
+  return opts.sort === "az" || !opts.category ? items : naturalOrder(opts.category, items);
 }
 
 export async function getSign(device: string | null, slug: string) {

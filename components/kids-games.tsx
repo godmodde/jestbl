@@ -6,12 +6,16 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { CameraCheck } from "@/components/camera-check";
+import { useDrag } from "@/components/drag";
+import { FriendBear } from "@/components/friend";
 import { LetterGlyph, StarBurst, StationIcon } from "@/components/kids-album";
 import { PlushText } from "@/components/plush";
 import { TraceCanvas } from "@/components/trace-canvas";
 import { Arrow, btn, Icon } from "@/components/ui";
 import { send } from "@/lib/client-api";
 import { rng, shuffle, stars as starsFor } from "@/lib/exam";
+import { itemById, newlyUnlocked } from "@/lib/friend";
+import { MOVES } from "@/lib/letters";
 import type { Templates } from "@/lib/handshape";
 
 // Пять детских механик и экзамен (ТЗ, п. 5). Каждая тренирует своё: узнать жест по картинке, связать жест с предметом,
@@ -24,12 +28,15 @@ type Game = {
   templates?: Templates | null;
   /** Малыши 3–5 (сверка с заказчиком 2026-11-10): два варианта вместо трёх, меньше раундов. */
   small?: boolean;
+  /** Что надето на мишку-друга (lib/friend.ts). */
+  wear?: string[];
 };
 
 // У малышей два варианта ответа: сетка в два столбца.
 const cols = (small?: boolean) => (small ? "grid-cols-2" : "grid-cols-3");
 
 const pic = (s: KidSign) => `/pictures/${s.picture}`;
+const itemSlot = (id: string) => itemById(id)?.slot;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const CORRECT_PAUSE = 900;
 
@@ -106,9 +113,9 @@ function Hint({ text }: { text: string | null }) {
 }
 
 /** Кнопка-картинка: предмет крупно, слово мелко под ним — для тех, кто уже читает. */
-function PictureButton({ sign, state, onClick, disabled }: { sign: KidSign; state: "idle" | "right" | "wrong" | "picked"; onClick: () => void; disabled?: boolean }) {
+function PictureButton({ sign, state, onClick, disabled, drag }: { sign: KidSign; state: "idle" | "right" | "wrong" | "picked"; onClick: () => void; disabled?: boolean; drag?: ReturnType<ReturnType<typeof useDrag>> }) {
   return (
-    <button type="button" onClick={onClick} disabled={disabled} aria-label={sign.title}
+    <button type="button" onClick={onClick} disabled={disabled} aria-label={sign.title} {...(disabled ? {} : drag)}
       className={`kid-card grid min-h-40 place-items-center gap-2 rounded-[22px] border-[2.5px] bg-surface p-4 transition-colors
         ${state === "right" ? "border-accent bg-accent-soft" : state === "wrong" ? "anim-nudge border-line opacity-60" : state === "picked" ? "border-ink bg-track" : "border-transparent hover:border-line"}`}>
       <img src={pic(sign)} alt="" width={112} height={112} className="sticker size-24 md:size-28" />
@@ -117,9 +124,9 @@ function PictureButton({ sign, state, onClick, disabled }: { sign: KidSign; stat
   );
 }
 
-function VideoButton({ sign, index, state, onClick, disabled, offset }: { sign: KidSign; index: number; state: "idle" | "right" | "wrong" | "picked"; onClick: () => void; disabled?: boolean; offset?: number }) {
+function VideoButton({ sign, index, state, onClick, disabled, offset, drop }: { sign: KidSign; index: number; state: "idle" | "right" | "wrong" | "picked"; onClick: () => void; disabled?: boolean; offset?: number; drop?: boolean }) {
   return (
-    <div className={`rounded-[24px] border-[2.5px] p-2.5 transition-colors ${state === "right" ? "border-accent bg-accent-soft" : state === "wrong" ? "anim-nudge border-line opacity-60" : state === "picked" ? "border-ink bg-track" : "border-transparent"}`}>
+    <div data-drop={drop && !disabled ? sign.slug : undefined} className={`rounded-[24px] border-[2.5px] p-2.5 transition-colors ${state === "right" ? "border-accent bg-accent-soft" : state === "wrong" ? "anim-nudge border-line opacity-60" : state === "picked" ? "border-ink bg-track" : "border-transparent"}`}>
       <KidVideo sign={sign} label={`Видео ${index + 1}`} offset={offset}>
         <button type="button" onClick={onClick} disabled={disabled}
           className="inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-ink text-lg font-semibold text-paper transition-colors hover:bg-accent disabled:bg-line disabled:text-muted">
@@ -182,55 +189,63 @@ function PairGame({ signs, rand, onFinish, small }: Game) {
     return [all.slice(0, n), all.slice(n, n * 2)].filter((g) => g.length === n).map((g) => ({ videos: g, pictures: shuffle(g, rand) }));
   }, [signs, rand, small]);
   const [at, setAt] = useState(0);
-  const [held, setHeld] = useState<string | null>(null);
+  // Пара собирается в любом порядке: видео → картинка, картинка → видео или картинку перетащить на видео.
+  const [held, setHeld] = useState<{ kind: "video" | "picture"; slug: string } | null>(null);
   const [done, setDone] = useState<string[]>([]);
   const [miss, setMiss] = useState<string | null>(null);
   const g = groups[at];
-  async function choose(slug: string) {
-    if (!held || done.includes(slug)) return;
-    if (slug !== held) { setMiss(slug); setHeld(null); return; }
-    const next = [...done, slug];
-    setDone(next); setHeld(null); setMiss(null);
+  async function match(video: string, picture: string) {
+    if (done.includes(video) || done.includes(picture)) return;
+    setHeld(null);
+    if (video !== picture) { setMiss(picture); return; }
+    const next = [...done, video];
+    setDone(next); setMiss(null);
     if (next.length === g.videos.length) {
       await wait(CORRECT_PAUSE);
       if (at + 1 < groups.length) { setAt(at + 1); setDone([]); } else onFinish();
     }
   }
+  const drag = useDrag((picture, video) => void match(video, picture));
+  const tapVideo = (slug: string) => (held?.kind === "picture" ? void match(slug, held.slug) : (setMiss(null), setHeld({ kind: "video", slug })));
+  const tapPicture = (slug: string) => (held?.kind === "video" ? void match(held.slug, slug) : (setMiss(null), setHeld({ kind: "picture", slug })));
   return (
     <div className="grid gap-8">
       <Dots total={groups.length} at={at} />
       <div key={at} className="grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] md:gap-7">
         <div className={`grid gap-3 ${cols(small)}`}>
           {g.videos.map((v, i) => (
-            <VideoButton key={v.slug} sign={v} index={i} disabled={done.includes(v.slug)}
-              state={done.includes(v.slug) ? "right" : held === v.slug ? "picked" : "idle"} onClick={() => setHeld(v.slug)} />
+            <VideoButton key={v.slug} sign={v} index={i} disabled={done.includes(v.slug)} drop
+              state={done.includes(v.slug) ? "right" : held?.kind === "video" && held.slug === v.slug ? "picked" : "idle"} onClick={() => tapVideo(v.slug)} />
           ))}
         </div>
         <div className={`grid gap-3 md:grid-cols-1 ${cols(small)}`}>
           {g.pictures.map((p) => (
-            <PictureButton key={p.slug} sign={p} disabled={!held && !done.includes(p.slug)}
-              state={done.includes(p.slug) ? "right" : miss === p.slug ? "wrong" : "idle"} onClick={() => choose(p.slug)} />
+            <PictureButton key={p.slug} sign={p} disabled={done.includes(p.slug)} drag={drag(p.slug)}
+              state={done.includes(p.slug) ? "right" : miss === p.slug ? "wrong" : held?.kind === "picture" && held.slug === p.slug ? "picked" : "idle"} onClick={() => tapPicture(p.slug)} />
           ))}
         </div>
       </div>
-      <Hint text={miss ? "Не та пара — попробуй ещё" : held ? "Теперь выбери картинку" : "Выбери видео"} />
+      <Hint text={miss ? "Не та пара — попробуй ещё" : held?.kind === "video" ? "Теперь выбери картинку" : held ? "Теперь выбери видео" : "Перетащи картинку к её видео"} />
     </div>
   );
 }
 
 // 3. Накорми друга: друг просит жестом — ребёнок даёт нужный предмет. Понимание просьбы, а не перевод слова.
-function FeedGame({ signs, rand, onFinish, small }: Game) {
+function FeedGame({ signs, rand, onFinish, small, wear }: Game) {
   const list = useMemo(() => rounds(signs, rand, small ? 3 : 4, small), [signs, rand, small]);
   const [at, setAt] = useState(0);
   const [fed, setFed] = useState(false);
   const { pick, state, missed, misses } = useChoice(() => { setFed(false); if (at + 1 < list.length) setAt(at + 1); else onFinish(); });
   const r = list[at];
+  const give = (slug: string) => { if (slug === r.answer.slug) setFed(true); void pick(slug, r.answer.slug); };
+  // Предмет можно перетащить мишке или просто нажать.
+  const drag = useDrag((slug) => give(slug));
   return (
     <div className="grid gap-8">
       <Dots total={list.length} at={at} />
       <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-12">
-        <div className="relative grid justify-items-center">
-          <img src="/kids/friend.png" alt="Мишка" width={220} height={220} className={`sticker size-44 md:size-56 ${fed ? "anim-pop" : missed ? "anim-nudge" : ""}`} />
+        <div data-drop="friend" className="relative grid justify-items-center rounded-[32px]">
+          <FriendBear wear={wear} label="Мишка" className={`sticker w-44 md:w-56 ${fed ? "anim-pop" : missed ? "anim-nudge" : ""}`} />
           {fed && <img src={pic(r.answer)} alt="" width={96} height={96} className="sticker anim-pop absolute bottom-0 size-20" />}
         </div>
         <div key={at} className="relative w-full max-w-[360px] rounded-[24px] bg-surface p-2 shadow-[0_18px_40px_-28px_rgba(29,28,26,0.55)] md:justify-self-start">
@@ -239,16 +254,16 @@ function FeedGame({ signs, rand, onFinish, small }: Game) {
       </div>
       <div className={`grid gap-3 ${cols(small)}`}>
         {r.options.map((o) => (
-          <PictureButton key={o.slug} sign={o} state={state(o.slug)} onClick={() => { if (o.slug === r.answer.slug) setFed(true); void pick(o.slug, r.answer.slug); }} />
+          <PictureButton key={o.slug} sign={o} state={state(o.slug)} drag={drag(o.slug)} onClick={() => give(o.slug)} />
         ))}
       </div>
-      <Hint text={missed ? "Мишка просит другое — посмотри ещё раз" : null} />
+      <Hint text={missed ? "Мишка просит другое — посмотри ещё раз" : "Перетащи мишке, что он просит"} />
     </div>
   );
 }
 
 // 4. Пройди маршрут: шесть клеток, каждый верный ответ — шаг вперёд. Держать внимание на серии.
-function RouteGame({ signs, rand, onFinish, small }: Game) {
+function RouteGame({ signs, rand, onFinish, small, wear }: Game) {
   const list = useMemo(() => rounds(signs, rand, small ? 4 : signs.length, small), [signs, rand, small]);
   const [at, setAt] = useState(0);
   const { pick, state, missed, misses } = useChoice(() => (at + 1 < list.length ? setAt(at + 1) : (setAt(list.length), void wait(600).then(() => onFinish()))));
@@ -261,7 +276,7 @@ function RouteGame({ signs, rand, onFinish, small }: Game) {
         {Array.from({ length: list.length + 1 }, (_, i) => (
           <li key={i} className={`relative grid size-11 flex-none place-content-center rounded-full sm:size-16 md:size-20 ${i === list.length ? "bg-star/20 text-star" : i < at ? "bg-accent-soft" : "bg-track"}`}>
             {i === list.length && <Icon name="star-fill" size={22} />}
-            {i === at && <img src="/kids/friend.png" alt="" width={64} height={64} className="sticker anim-pop absolute top-1/2 left-1/2 w-[130%] max-w-none -translate-x-1/2 -translate-y-[60%]" />}
+            {i === at && <span className="anim-pop absolute top-1/2 left-1/2 w-[130%] -translate-x-1/2 -translate-y-[60%]"><FriendBear wear={wear} className="sticker w-full" /></span>}
           </li>
         ))}
       </ol>
@@ -407,6 +422,27 @@ function TraceGame({ signs, onFinish }: Game) {
   );
 }
 
+// Нарисуй движение (договор, п. 3, Блок 1): у букв, где рука движется (Ё, З, Й, Ц, Щ, Ъ), ребёнок смотрит жест и рисует путь руки.
+// Сначала видео — движение надо увидеть; поле рядом (на телефоне — под видео). Траектории — черновик (lib/letters.ts, MOVES).
+function MoveGame({ signs, onFinish }: Game) {
+  const steps = useMemo(() => signs.filter((s) => MOVES[s.title]), [signs]);
+  const [at, setAt] = useState(0);
+  const step = steps[at];
+  const next = () => (at + 1 < steps.length ? setAt(at + 1) : onFinish());
+  if (!step) return null;
+  return (
+    <div className="grid gap-8">
+      <Dots total={steps.length} at={at} />
+      <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-10">
+        <div className="mx-auto w-full max-w-[260px] md:max-w-[320px]"><KidVideo sign={step} label={`Жест буквы ${step.title}`} /></div>
+        <div className="mx-auto w-full max-w-[min(100%,calc((100svh-420px)*100/140))]">
+          <TraceCanvas mode="move" letter={step.title} onDone={async () => { await wait(CORRECT_PAUSE); next(); }} onSkip={next} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Найди букву: жест → одна из трёх букв. Ошибка — жест повторяется медленнее, буква мягко качается.
 function ChooseGame({ signs, rand, onFinish }: Game) {
   const list = useMemo(() => letterRounds(signs, rand), [signs, rand]);
@@ -467,216 +503,12 @@ function ShowGame({ signs, rand, onFinish, templates }: Game) {
 }
 
 
-// ── Новые игры для вариантов макета 2 и 3 (согласование 2026-11-10): «прям игровые», не тесты. ──
-// Каждая — на станции прежней механики с тем же навыком: прогресс и наклейки работают как раньше.
-
-const BALLOON = ["var(--plush-a, #A9CBEC)", "var(--plush-b, #EDB8CB)", "var(--plush-c, #C5B4E8)", "var(--plush-d, #F5DE8A)"];
-
-// Лопни шарики (вместо «Найди жест»): жест на видео — лопни шарик с той же картинкой. Шарики плывут вверх по кругу,
-// медленно и без таймера: по движущейся цели легко попасть, а мимо — шарик просто уплывёт и вернётся.
-function BalloonsGame({ signs, rand, onFinish, small }: Game) {
-  const list = useMemo(() => rounds(signs, rand, small ? 3 : 4, small), [signs, rand, small]);
-  const [at, setAt] = useState(0);
-  const [popped, setPopped] = useState<string | null>(null);
-  const { pick, state, missed, misses } = useChoice(() => { setPopped(null); if (at + 1 < list.length) setAt(at + 1); else onFinish(); });
-  const r = list[at];
-  return (
-    <div className="grid gap-8">
-      <Dots total={list.length} at={at} />
-      <div className="grid items-start gap-6 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-10">
-        <div className="mx-auto w-full max-w-[190px] sm:max-w-[300px] md:max-w-none"><KidVideo key={at} sign={r.answer} label="Какой шарик лопнуть" replay={misses} /></div>
-        <div key={at} className="balloon-sky relative h-[clamp(340px,50svh,560px)] overflow-hidden rounded-[32px] bg-linear-to-b from-[#DCE7F6] to-[#F6F1F7] [container-type:size]">
-          <span aria-hidden="true" className="absolute top-[14%] left-[8%] h-10 w-28 rounded-full bg-white/80 blur-[2px]" />
-          <span aria-hidden="true" className="absolute top-[34%] right-[6%] h-8 w-24 rounded-full bg-white/70 blur-[2px]" />
-          {r.options.map((o, i) => {
-            const st = state(o.slug);
-            return (
-              <div key={o.slug} className="balloon absolute" style={{ left: `${((i + 0.5) * 100) / r.options.length}%`, "--dur": `${9 + i * 1.4}s`, "--delay": `${-(i * 3.1 + 1.5)}s` } as React.CSSProperties}>
-                <div className="balloon-sway grid -translate-x-1/2 justify-items-center">
-                  <button type="button" aria-label={o.title} disabled={popped !== null}
-                    onClick={() => { if (o.slug === r.answer.slug) setPopped(o.slug); void pick(o.slug, r.answer.slug); }}
-                    className={`grid size-[clamp(112px,13vw,150px)] place-items-center rounded-[50%_50%_47%_47%/56%_56%_44%_44%] shadow-[inset_-10px_-14px_24px_rgb(29_28_26/0.14),0_18px_30px_-18px_rgb(29_28_26/0.5)] ${popped === o.slug ? "balloon-pop" : st === "wrong" ? "anim-nudge opacity-60" : ""}`}
-                    style={{ background: `radial-gradient(circle at 32% 26%, rgb(255 255 255 / .75) 0 7%, transparent 8%), ${BALLOON[(at + i) % BALLOON.length]}` }}>
-                    <img src={pic(o)} alt="" width={84} height={84} className="size-[56%]" />
-                  </button>
-                  <svg width="22" height="74" viewBox="0 0 22 74" aria-hidden="true" className={popped === o.slug ? "opacity-0" : ""}>
-                    <path d="M8 0l3 6 3-6z" fill="currentColor" className="text-ink/30" />
-                    <path d="M11 6c-7 14 7 24 0 38s6 20 0 30" fill="none" stroke="#9A948A" strokeWidth="1.5" />
-                  </svg>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-      <Hint text={missed ? "Посмотри ещё раз на руки" : null} />
-    </div>
-  );
-}
-
-// Мемори (вместо «Собери пару»): карточки рубашкой вверх, пара — жест на видео и его картинка. Тренирует память на жест.
-function MemoryGame({ signs, rand, onFinish, small }: Game) {
-  const cards = useMemo(() => shuffle(shuffle(signs, rand).slice(0, small ? 2 : 3)
-    .flatMap((s) => [{ id: `${s.slug}-v`, sign: s, video: true }, { id: `${s.slug}-p`, sign: s, video: false }]), rand), [signs, rand, small]);
-  const [up, setUp] = useState<string[]>([]);
-  const [found, setFound] = useState<string[]>([]);
-  const [miss, setMiss] = useState(0);
-  async function flip(id: string) {
-    const card = cards.find((c) => c.id === id)!;
-    if (up.length === 2 || up.includes(id) || found.includes(card.sign.slug)) return;
-    const next = [...up, id];
-    setUp(next);
-    if (next.length < 2) return;
-    const [a, b] = next.map((x) => cards.find((c) => c.id === x)!);
-    if (a.sign.slug !== b.sign.slug) { setMiss((m) => m + 1); await wait(1500); setUp([]); return; }
-    await wait(450);
-    const done = [...found, a.sign.slug];
-    setFound(done); setUp([]);
-    if (done.length * 2 === cards.length) { await wait(CORRECT_PAUSE); onFinish(); }
-  }
-  return (
-    <div className="grid gap-8">
-      <ol aria-label={`Пар найдено: ${found.length} из ${cards.length / 2}`} className="m-0 flex list-none gap-1.5 p-0">
-        {Array.from({ length: cards.length / 2 }, (_, i) => <li key={i} className={`size-3 rounded-full transition-colors duration-300 ${i < found.length ? "bg-accent" : "bg-line"}`} />)}
-      </ol>
-      <div className={`mx-auto grid w-full gap-[clamp(10px,2vw,20px)] ${small ? "max-w-xl grid-cols-2" : "max-w-4xl grid-cols-2 sm:grid-cols-3"}`}>
-        {cards.map((c, i) => {
-          const isFound = found.includes(c.sign.slug);
-          const isUp = isFound || up.includes(c.id);
-          return (
-            <button key={c.id} type="button" onClick={() => flip(c.id)} data-open={isUp}
-              aria-label={!isUp ? `Карточка ${i + 1}` : `${c.video ? "Жест" : c.sign.title}${isFound ? ", пара найдена" : ""}`}
-              className="memory-card relative aspect-[5/6] w-full rounded-[24px] [perspective:1000px]">
-              <span aria-hidden="true" className="memory-face plush-pad absolute inset-0 grid place-content-center rounded-[24px] bg-accent-soft" style={{ "--pad": BALLOON[i % BALLOON.length] } as React.CSSProperties}>
-                <img src="/kids/friend.png" alt="" width={72} height={72} className="size-[clamp(48px,7vw,72px)] opacity-90" />
-              </span>
-              <span className={`memory-face memory-front kid-card absolute inset-0 grid place-items-center overflow-hidden rounded-[24px] border-[3px] bg-surface ${isFound ? "border-accent" : "border-transparent"}`}>
-                {c.video ? (
-                  isUp && (c.sign.videoUrl
-                    ? <video src={c.sign.videoUrl} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 h-full w-full signer" />
-                    : <span className="p-3 text-center text-sm text-ink-2">Видео появится после съёмки</span>)
-                ) : (
-                  <img src={pic(c.sign)} alt="" width={120} height={120} className="sticker size-[62%]" />
-                )}
-                {isFound && <span className="absolute top-2 right-2 grid size-8 place-content-center rounded-full bg-accent text-white"><Icon name="check" size={18} /></span>}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      <Hint text={up.length === 2 && miss ? "Не пара — запомни, где что лежит" : found.length === 0 && up.length === 0 ? "Найди жест и его картинку" : null} />
-    </div>
-  );
-}
-
-// Найди в комнате (вместо «Накорми друга»): жест на видео — найди предмет среди игрушек в комнате. Жест в обстановке, а не в списке.
-const SLOTS = [
-  { x: 14, y: 27, s: 14, r: -8 }, { x: 37, y: 28, s: 12, r: 6 }, { x: 78, y: 30, s: 13, r: -4 },
-  { x: 18, y: 66, s: 17, r: 4 }, { x: 52, y: 70, s: 15, r: -6 }, { x: 84, y: 72, s: 15, r: 8 },
-];
-function RoomGame({ signs, rand, onFinish, small }: Game) {
-  // Одним вызовом: генератор общий, порядок вызовов должен совпасть на сервере и в браузере.
-  const { items, targets } = useMemo(() => {
-    const items = shuffle(signs, rand).slice(0, small ? 4 : 6);
-    return { items, targets: shuffle(items, rand).slice(0, small ? 3 : 4) };
-  }, [signs, rand, small]);
-  const slots = small ? [SLOTS[0], SLOTS[2], SLOTS[3], SLOTS[5]] : SLOTS;
-  const [at, setAt] = useState(0);
-  const [found, setFound] = useState<string[]>([]);
-  const { pick, state, missed, misses } = useChoice(() => { setFound((f) => [...f, targets[at].slug]); if (at + 1 < targets.length) setAt(at + 1); else onFinish(); });
-  const target = targets[at];
-  return (
-    <div className="grid gap-8">
-      <Dots total={targets.length} at={at} />
-      <div className="grid items-start gap-6 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-10">
-        <div className="mx-auto w-full max-w-[190px] sm:max-w-[280px] md:max-w-none"><KidVideo key={at} sign={target} label="Что найти в комнате" replay={misses} /></div>
-        {/* Комната с игрушками: стена, окно, полка, ковёр, кресло — предметы стоят на своих местах. */}
-        <div className="relative aspect-square overflow-hidden rounded-[32px] bg-[var(--plush-base,#F3ECE4)] md:aspect-[4/3]">
-          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[58%] bg-[color-mix(in_oklab,var(--plush-c,#C5B4E8)_35%,white)]" />
-          <span aria-hidden="true" className="absolute top-[8%] right-[6%] h-[34%] w-[26%] rounded-[18px] border-[6px] border-white bg-linear-to-b from-[#CFE2F5] to-[#EEF4FB] shadow-[0_10px_20px_-14px_rgb(29_28_26/0.5)]">
-            <span className="absolute inset-y-0 left-1/2 w-1.5 -translate-x-1/2 bg-white" /><span className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 bg-white" />
-          </span>
-          <span aria-hidden="true" className="absolute top-[37%] left-[4%] h-3 w-[46%] rounded-full bg-[color-mix(in_oklab,var(--plush-spot,#5E2E6B)_30%,#C9B9A6)] shadow-[0_8px_12px_-6px_rgb(29_28_26/0.45)]" />
-          <span aria-hidden="true" className="absolute bottom-[6%] left-[22%] h-[22%] w-[56%] rounded-[50%] bg-[color-mix(in_oklab,var(--plush-b,#EDB8CB)_70%,white)]" />
-          <span aria-hidden="true" className="absolute right-[-6%] bottom-[8%] h-[30%] w-[26%] rounded-t-[60px] rounded-b-[20px] shadow-[inset_0_14px_0_rgb(255_255_255/0.25)] bg-[color-mix(in_oklab,var(--plush-a,#A9CBEC)_80%,#7d8aa8)]" />
-          {items.map((it, i) => {
-            const sl = slots[i];
-            const done = found.includes(it.slug);
-            const st = state(it.slug);
-            return (
-              <button key={it.slug} type="button" aria-label={it.title} disabled={done} onClick={() => pick(it.slug, target.slug)}
-                className={`absolute grid aspect-square -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full transition-transform hover:scale-110 ${st === "right" ? "anim-bump" : st === "wrong" ? "anim-nudge" : ""}`}
-                style={{ left: `${sl.x}%`, top: `${sl.y}%`, width: `max(60px, ${sl.s}%)`, rotate: `${sl.r}deg` }}>
-                <img src={pic(it)} alt="" width={96} height={96} className={`sticker h-auto w-full ${done ? "opacity-40" : ""}`} />
-                {(done || st === "right") && <span className="absolute -top-1 -right-1 grid size-8 place-content-center rounded-full bg-accent text-white"><Icon name="check" size={18} /></span>}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-      <Hint text={missed ? "Это не то — посмотри на руки ещё раз" : null} />
-    </div>
-  );
-}
-
-// История с другом (вместо «Пройди маршрут»): мишка идёт в гости; на каждой остановке он говорит жестом,
-// ребёнок даёт нужное — мишка кладёт это в рюкзак и шагает дальше. Серия с сюжетом.
-function StoryGame({ signs, rand, onFinish, small }: Game) {
-  const list = useMemo(() => rounds(signs, rand, small ? 3 : 4, small), [signs, rand, small]);
-  const [at, setAt] = useState(0);
-  const [bag, setBag] = useState<KidSign[]>([]);
-  const { pick, state, missed, misses } = useChoice(() => {
-    setBag((b) => [...b, list[at].answer]);
-    if (at + 1 < list.length) setAt(at + 1); else { setAt(list.length); void wait(1100).then(() => onFinish()); }
-  });
-  const r = list[Math.min(at, list.length - 1)];
-  const stop = (i: number) => 8 + (i * 80) / list.length;
-  return (
-    <div className="grid gap-8">
-      {/* Сцена: холмы, дорожка с остановками, домик друга в конце. */}
-      <div className="relative h-[clamp(150px,24vw,250px)] overflow-hidden rounded-[32px] bg-linear-to-b from-[#DCE7F6] to-[#F6F1F7]">
-        <span aria-hidden="true" className="absolute -bottom-[60%] -left-[10%] h-full w-[70%] rounded-[50%] bg-[color-mix(in_oklab,var(--plush-c,#C5B4E8)_45%,white)]" />
-        <span aria-hidden="true" className="absolute -right-[10%] -bottom-[55%] h-full w-[70%] rounded-[50%] bg-[color-mix(in_oklab,var(--plush-a,#A9CBEC)_50%,white)]" />
-        <span aria-hidden="true" className="absolute inset-x-[6%] bottom-[22%] h-2 rounded-full bg-white/80" />
-        {Array.from({ length: list.length }, (_, i) => (
-          <span key={i} aria-hidden="true" className={`absolute bottom-[22%] size-5 -translate-x-1/2 translate-y-1.5 rounded-full border-4 border-white ${i < bag.length ? "bg-accent" : "bg-[var(--plush-d,#F5DE8A)]"}`} style={{ left: `${stop(i)}%` }} />
-        ))}
-        <span aria-hidden="true" className="absolute right-[3%] bottom-[22%] h-[46%] w-[11%] min-w-14">
-          <span className="absolute inset-x-0 bottom-0 h-[60%] rounded-b-[10px] bg-[var(--plush-b,#EDB8CB)]" />
-          <span className="absolute inset-x-[-12%] top-0 h-[44%] bg-[var(--plush-spot,#5E2E6B)] [clip-path:polygon(50%_0,100%_100%,0_100%)]" />
-        </span>
-        <img key={bag.length} src="/kids/friend.png" alt="Мишка" width={120} height={120}
-          className={`story-walk sticker absolute bottom-[20%] w-[clamp(72px,10vw,110px)] -translate-x-1/2 ${missed ? "anim-nudge" : "anim-bump"}`} style={{ left: `${at >= list.length ? 90 : stop(at)}%` }} />
-        {bag.length > 0 && (
-          <ul aria-label="В рюкзаке" className="absolute top-3 left-3 m-0 flex list-none gap-1 rounded-full bg-white/80 p-1.5 pr-3">
-            {bag.map((b) => <li key={b.slug}><img src={pic(b)} alt={b.title} width={36} height={36} className="anim-pop size-9" /></li>)}
-          </ul>
-        )}
-      </div>
-      {at < list.length && (
-        <div key={at} className="grid items-start gap-6 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-10">
-          {/* Видео — в облачке речи мишки: хвостик смотрит вверх, на сцену. */}
-          <div className="relative mx-auto w-full max-w-[190px] rounded-[28px] bg-surface p-2.5 sm:max-w-[300px] shadow-[0_18px_40px_-28px_rgb(29_28_26/0.55)] md:max-w-none">
-            <span aria-hidden="true" className="absolute -top-3 left-12 size-7 rotate-45 rounded-[6px] bg-surface" />
-            <KidVideo sign={r.answer} label="Что говорит мишка" replay={misses} />
-          </div>
-          <div className={`grid gap-3 ${cols(small)}`}>
-            {r.options.map((o) => <PictureButton key={o.slug} sign={o} state={state(o.slug)} onClick={() => pick(o.slug, r.answer.slug)} />)}
-          </div>
-        </div>
-      )}
-      <Hint text={missed ? "Мишка показал другое — посмотри ещё раз" : null} />
-    </div>
-  );
-}
-
 const GAMES: Record<string, (g: Game) => React.ReactNode> = {
   find: FindGame, pair: PairGame, feed: FeedGame, route: RouteGame, diff: DiffGame, exam: ExamGame,
-  trace: TraceGame, choose: ChooseGame, show: ShowGame,
-  balloons: BalloonsGame, memory: MemoryGame, room: RoomGame, story: StoryGame,
+  trace: TraceGame, move: MoveGame, choose: ChooseGame, show: ShowGame,
 };
 
-export function KidsGame({ kind, title, signs, seed, topic, station, reward, templates = null, small = false }: {
+export function KidsGame({ kind, title, signs, seed, topic, station, reward, templates = null, small = false, wear = [], bank = 0, topicStars = 0 }: {
   kind: string;
   title: string;
   signs: KidSign[];
@@ -686,6 +518,10 @@ export function KidsGame({ kind, title, signs, seed, topic, station, reward, tem
   reward: KidSign | null;
   templates?: Templates | null;
   small?: boolean;
+  /** Мишка-друг: что надето, копилка и лучший результат темы — чтобы на итоге экзамена показать открывшиеся вещи. */
+  wear?: string[];
+  bank?: number;
+  topicStars?: number;
 }) {
   const rand = useMemo(() => rng(seed), [seed]);
   const router = useRouter();
@@ -693,6 +529,10 @@ export function KidsGame({ kind, title, signs, seed, topic, station, reward, tem
   const [passed, setPassed] = useState<KidSign[]>([]);
   const [done, setDone] = useState(false);
   const Game = GAMES[kind] ?? FindGame;
+  // В копилку идёт лучший результат темы: новые звёзды — только сверх прежнего. Копилка — на момент начала игры:
+  // после сохранения router.refresh() принесёт уже новую, и сравнивать было бы не с чем.
+  const [before] = useState({ bank, topicStars });
+  const fresh = stars === null ? [] : newlyUnlocked(before.bank, before.bank + Math.max(0, stars - before.topicStars));
 
   async function finish(result?: { correct: number; total: number; mistakes: string[] }) {
     setDone(true);
@@ -716,15 +556,15 @@ export function KidsGame({ kind, title, signs, seed, topic, station, reward, tem
           <Icon name="back" /> {topic.title}
         </Link>
         <h1 className="m-0 flex items-center gap-3 font-display text-[clamp(26px,3vw,36px)] font-semibold tracking-[-0.02em]">
-          <span className="plush-pad grid size-12 place-content-center rounded-full bg-accent-soft text-accent">
+          <span data-tone="a" className="plush-pad grid size-12 place-content-center rounded-full bg-accent-soft text-accent">
             <StationIcon kind={kind} />
           </span>
-          <PlushText text={title} small />
+          <PlushText text={title} />
         </h1>
       </header>
 
       {!done ? (
-        <Game signs={signs} rand={rand} onFinish={finish} templates={templates} small={small} />
+        <Game signs={signs} rand={rand} onFinish={finish} templates={templates} small={small} wear={wear} />
       ) : (
         <section aria-live="polite" className="grid justify-items-center gap-6 py-10 text-center">
           {kind === "exam" || kind === "show" ? (
@@ -746,6 +586,16 @@ export function KidsGame({ kind, title, signs, seed, topic, station, reward, tem
               <img src={pic(reward)} alt="" width={200} height={200} className="sticker sticker-land size-40 -rotate-3 md:size-48" />
               <p className="m-0 font-display text-[28px] font-semibold tracking-[-0.02em]">{kind === "exam" ? <span className="type-gloss">{reward.title}</span> : <>Новая наклейка: <span className="type-gloss">{reward.title}</span></>}</p>
             </>
+          )}
+          {/* Звёзд хватило на вещь — мишка показывает её на себе. */}
+          {fresh.length > 0 && (
+            <Link href="/kids/friend" className="anim-pop flex items-center gap-4 rounded-[28px] bg-surface py-3 pr-6 pl-3 text-left shadow-[0_18px_40px_-28px_rgba(29,28,26,0.55)] transition-transform hover:-translate-y-0.5">
+              <FriendBear wear={[...wear.filter((w) => !fresh.some((f) => f.slot === itemSlot(w))), fresh[fresh.length - 1].id]} className="sticker w-20" />
+              <span className="grid gap-0.5">
+                <span className="font-display text-xl font-semibold">{fresh.length > 1 ? "Новые вещи для мишки" : `Новое для мишки: ${fresh[0].title.toLowerCase()}`}</span>
+                <span className="inline-flex items-center gap-1.5 font-medium text-accent">Надеть <Arrow /></span>
+              </span>
+            </Link>
           )}
           <div className="flex flex-wrap justify-center gap-3">
             <Link href={albumHref} className={btn.primary}>В альбом <Arrow /></Link>

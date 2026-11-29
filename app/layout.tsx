@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geologica, Nunito, Onest } from "next/font/google";
+import { Geologica, M_PLUS_Rounded_1c, Nunito, Onest } from "next/font/google";
 
 import { CookieNotice } from "@/components/cookie-notice";
 import { Metrika } from "@/components/metrika";
-import { PlushDefs } from "@/components/plush";
+import { PlushInk } from "@/components/plush";
 import { VariantSwitch } from "@/components/variant-switch";
 
 import { VARIANT_COOKIE } from "@/lib/variant";
@@ -15,6 +15,8 @@ import "./globals.css";
 const geologica = Geologica({ subsets: ["latin", "cyrillic"], axes: ["CRSV", "slnt"], variable: "--font-geologica" });
 const onest = Onest({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "600"], variable: "--font-onest" });
 // Плюшевые заголовки детского мира (варианты 2 и 3): круглые концы штрихов — мех и фетр ложатся мягко. Файл грузится, только когда шрифт нужен.
+// Детский шрифт (варианты 2–4): M PLUS Rounded 1c — мягкий, скруглённый, с кириллицей, лицензия OFL (коммерческое использование свободно).
+const kidsFont = M_PLUS_Rounded_1c({ subsets: ["latin", "cyrillic"], weight: ["500", "800"], variable: "--font-kids", preload: false });
 const nunito = Nunito({ subsets: ["latin", "cyrillic"], weight: ["900"], variable: "--font-plush", preload: false });
 
 export const metadata: Metadata = {
@@ -33,12 +35,12 @@ const ymId = /^\d+$/.test(process.env.YM_ID ?? "") ? process.env.YM_ID : undefin
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // Вариант макета ставится до отрисовки, без вспышки исходника (кнопка «Варианты»); у страниц остаётся статическая отдача.
-    <html lang="ru" data-scroll-behavior="smooth" className={`${geologica.variable} ${onest.variable} ${nunito.variable}`} suppressHydrationWarning>
+    <html lang="ru" data-scroll-behavior="smooth" className={`${geologica.variable} ${onest.variable} ${nunito.variable} ${kidsFont.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.dataset.v=(document.cookie.match(/(?:^|; )${VARIANT_COOKIE}=([123])/)||[0,"1"])[1]` }} />
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.dataset.v=(document.cookie.match(/(?:^|; )${VARIANT_COOKIE}=([12])/)||[0,"1"])[1]` }} />
       </head>
       <body className="min-h-svh antialiased">
-        <PlushDefs />
+        <PlushInk />
         {children}
         <VariantSwitch />
         <CookieNotice />
