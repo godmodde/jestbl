@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FBE6A2"/><stop offset=".55" stop-color="#F0C658"/><stop offset="1" stop-color="#D7A23A"/></linearGradient>
+    <linearGradient id="goldD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDBE52"/><stop offset="1" stop-color="#C98F2C"/></linearGradient>
+    <radialGradient id="ball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFF4CF"/><stop offset="1" stop-color="#DDA93F"/></radialGradient>
+    <radialGradient id="blue" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#CFE1F5"/><stop offset="1" stop-color="#6F94C8"/></radialGradient>
+    <radialGradient id="pink" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FBD6E2"/><stop offset="1" stop-color="#D47A9C"/></radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="c"><path d="M108 396L88 184L150 284L174 196L220 280L256 132L292 280L338 196L362 284L424 184L404 396C330 414 182 414 108 396Z"/></clipPath>
+  </defs>
+  <!-- зубцы и обод -->
+  <path fill="url(#gold)" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round" d="M108 396L88 184L150 284L174 196L220 280L256 132L292 280L338 196L362 284L424 184L404 396C330 414 182 414 108 396Z"/>
+  <g clip-path="url(#c)">
+    <path fill="#A8741C" opacity=".35" filter="url(#soft)" d="M430 190C420 280 410 350 390 410L440 420Z"/>
+    <path fill="#fff" opacity=".4" filter="url(#soft2)" d="M100 214L118 330L132 330L110 230Z"/>
+    <path fill="url(#goldD)" d="M100 336C180 354 332 354 412 336L412 420L100 420Z"/>
+    <path fill="none" stroke="#FFF2C8" stroke-width="4" stroke-linecap="round" opacity=".8" d="M104 340C182 357 330 357 408 340"/>
+    <path fill="#A8741C" opacity=".35" filter="url(#soft2)" d="M100 392C180 412 332 412 412 392L412 420L100 420Z"/>
+  </g>
+  <!-- шарики на зубцах -->
+  <circle cx="88" cy="180" r="15" fill="url(#ball)"/>
+  <circle cx="174" cy="192" r="14" fill="url(#ball)"/>
+  <circle cx="256" cy="126" r="17" fill="url(#ball)"/>
+  <circle cx="338" cy="192" r="14" fill="url(#ball)"/>
+  <circle cx="424" cy="180" r="15" fill="url(#ball)"/>
+  <!-- камни на ободе -->
+  <ellipse cx="256" cy="374" rx="22" ry="17" fill="url(#blue)"/>
+  <circle cx="176" cy="370" r="12" fill="url(#pink)"/>
+  <circle cx="336" cy="370" r="12" fill="url(#pink)"/>
+  <ellipse cx="249" cy="368" rx="7" ry="4" fill="#fff" opacity=".7"/>
+</svg>

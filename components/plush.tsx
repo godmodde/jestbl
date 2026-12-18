@@ -1,41 +1,36 @@
-import { PLUSH_ABC, PLUSH_ABC_M } from "@/lib/plush-abc";
-
 // Плюшевые заголовки детского мира (.plush-abc). С 2026-11-29 пушистые буквы — шрифт заказчика (fluffy-fonts.zip; надпись — обычный текст), с вечера
-// 2026-11-29 — Fluffy Pink Caps, перекрашенный фильтрами в палитру прежних букв: розовый, голубой, сиреневый, сливовый по кругу
-// (заказчик: «палитру сделай как тут» — скриншот прежних букв). Pink Caps, а не Pastel: у него все буквы одной светлоты,
-// поэтому тон ложится ровно. Цифр и тире в шрифте нет — они картинками (public/plush/abc, design/fluffy-cut.mjs).
+// 2026-11-29 — Fluffy Pink Caps, перекрашенный фильтрами по буквам (заказчик: «палитру сделай как тут» — скриншот прежних букв). Pink Caps, а не Pastel:
+// у него все буквы одной светлоты, поэтому тон ложится ровно. С 2026-12-07 цифры и знаки — тоже шрифтом (пакет заказчика v2,
+// design/fluffy-font-v2.mjs); прежние цифры-картинки public/plush/abc не используются.
 
-const CAP = 0.0078; // высота прописной в em на 1% из PLUSH_ABC_M: прописная ≈ 0,78 кегля, как у шрифта заголовков
-// Цвета тонов — как у файлов public/plush/abc/NN-тон.webp (design/fluffy-cut.mjs, INKS).
-const TONE_COLORS = ["#CF6A90", "#4A8FCB", "#9873C6", "#A0648F", "#9A3A62", "#2F68A3", "#5B3C8C"];
+// 2026-12-07: ярче (насыщенность ↑ при той же светлоте), четвёртый тон — мёд вместо сливы: буквы повторяют четыре плашки сайта
+const TONE_COLORS = ["#E25A98", "#1494DF", "#9867E1", "#E39420", "#A82362", "#0C67B5", "#5F319D"];
 
-const LETTER = /[А-ЯЁа-яё]/;
+// Pastel Textile. Перекрашиваем по светлоте, сохраняя ткань и швы исходных букв.
+const TEXTILE_TONES = { cherry: "#740F25", sky: "#8EA8C4", honey: "#FFCE69", milk: "#FFF7F9" };
+const textileTable = (hex: string, channel: number) => {
+  const c = parseInt(hex.slice(1 + channel * 2, 3 + channel * 2), 16) / 255;
+  return [c * .32, c * .62, c * .87, c * .96, c + (1 - c) * .13, c + (1 - c) * .48].join(" ");
+};
 
-/** tone — один тон для всех знаков (0 — розовый, 1 — голубой, 2 — сиреневый, 3 — сливовый, 4 — глубокий розовый, 5 — глубокий синий, 6 — глубокий фиолетовый);
- *  без него тона идут по кругу. Буквы — шрифтом с фильтром тона (#plush-tN, PlushInk), цифры и тире — картинками того же тона,
- *  прочие знаки — детским шрифтом. */
+// Знаки с пушистым рисунком в шрифте (design/fluffy-font-v2.mjs: RU + SIGNS; тот же набор — unicode-range в globals.css)
+const FLUFFY = /[А-ЯЁа-яё0-9–—\-.,:!?«»()%№₽…+·]/;
+
+/** tone — один тон для всех знаков (0 — розовый, 1 — голубой, 2 — сиреневый, 3 — мёд, 4 — глубокий розовый, 5 — глубокий синий, 6 — глубокий фиолетовый);
+ *  без него тона идут по кругу. Буквы, цифры и знаки — шрифтом с фильтром тона (#plush-tN, PlushInk); чего нет в шрифте — детским шрифтом. */
 export function PlushText({ text, tone }: { text: string; tone?: number }) {
   let n = 0; // цвет — по порядку букв, пробелы не считаются: соседние буквы не совпадают
   return (
     <>
       <span className="sr-only">{text}</span>
       {/* Слова — отдельными группами: длинный заголовок переносится по словам, а не вылезает за край.
-          Внутри слова каждая буква — свой тон (фильтр), цифры и тире — картинками, всё на одной базовой линии. */}
+          Внутри слова каждый знак — свой тон (фильтр), всё на одной базовой линии. */}
       <span className="plush-abc" aria-hidden="true">
         {text.split(" ").map((word, wi) => (
           <span key={wi} className="inline-flex flex-none items-baseline">
             {Array.from(word).map((run, i) => {
-              if (LETTER.test(run)) return <span key={i} className="plush-font" style={{ filter: `url(#plush-t${tone ?? n++ % 4})` }}>{run}</span>;
-              const k = PLUSH_ABC.indexOf(run);
-              if (k < 0) return (
-                <span key={i} className="plush-glyph" style={{ color: TONE_COLORS[tone ?? n % 4] }}>{run}</span>
-              );
-              const [w, h, d] = PLUSH_ABC_M[k];
-              return (
-                // eslint-disable-next-line @next/next/no-img-element -- готовые webp с прозрачностью, размер задан в em
-                <img key={i} src={`/plush/abc/${String(k + 1).padStart(2, "0")}-${tone ?? n++ % 4}.webp`} alt="" decoding="async"
-                  className="flex-none" style={{ width: `${w * CAP}em`, height: `${h * CAP}em`, transform: d ? `translateY(${d * CAP}em)` : undefined }} />
-              );
+              if (FLUFFY.test(run)) return <span key={i} className={/\d/.test(run) ? "plush-font plush-digit" : "plush-font"} style={{ filter: `url(#plush-t${tone ?? n++ % 4})` }}>{run}</span>;
+              return <span key={i} className="plush-glyph" style={{ color: TONE_COLORS[tone ?? n % 4] }}>{run}</span>;
             })}
           </span>
         ))}
@@ -56,6 +51,29 @@ const toneTable = (hex: string, i: number) => {
 export function PlushInk() {
   return (
     <svg width="0" height="0" aria-hidden="true" focusable="false" className="absolute">
+      {/* Плашки и буквы имеют ровную середину, узкий светлый край сверху и более широкий скат снизу. */}
+      <filter id="pillow-type" x="-4%" y="-15%" width="108%" height="130%" colorInterpolationFilters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.25" result="soft" />
+        <feOffset in="soft" dy="-1.85" result="raised" />
+        <feComposite in="SourceAlpha" in2="raised" operator="out" result="lower" />
+        <feFlood floodColor="#200e1e" floodOpacity=".56" result="shade" />
+        <feComposite in="shade" in2="lower" operator="in" result="edge" />
+        <feOffset in="soft" dy="1.15" result="down" />
+        <feComposite in="SourceAlpha" in2="down" operator="out" result="upper" />
+        <feFlood floodColor="white" floodOpacity=".40" result="light" />
+        <feComposite in="light" in2="upper" operator="in" result="rim" />
+        <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="edge" /><feMergeNode in="rim" /></feMerge>
+      </filter>
+      {Object.entries(TEXTILE_TONES).map(([name, hex]) => (
+        <filter key={name} id={`textile-${name}`} colorInterpolationFilters="sRGB">
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues={textileTable(hex, 0)} />
+            <feFuncG type="table" tableValues={textileTable(hex, 1)} />
+            <feFuncB type="table" tableValues={textileTable(hex, 2)} />
+          </feComponentTransfer>
+        </filter>
+      ))}
       {TONE_COLORS.map((hex, t) => (
         <filter key={t} id={`plush-t${t}`} x="-4%" y="-4%" width="108%" height="112%" colorInterpolationFilters="sRGB">
           <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0" />

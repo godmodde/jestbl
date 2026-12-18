@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#B9855B"/><stop offset="1" stop-color="#83563A"/></linearGradient>
+    <linearGradient id="furU" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="465"><stop offset="0" stop-color="#B9855B"/><stop offset=".55" stop-color="#94643F"/><stop offset="1" stop-color="#7A4F33"/></linearGradient>
+    <linearGradient id="furD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E5236"/><stop offset="1" stop-color="#5E3B27"/></linearGradient>
+    <linearGradient id="muzzle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3AC84"/><stop offset="1" stop-color="#AE845E"/></linearGradient>
+    <linearGradient id="nose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A362C"/><stop offset="1" stop-color="#241914"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <clipPath id="bodyClip"><path d="M160 250C186 214 214 194 246 192C280 192 300 208 330 212C360 214 390 204 416 212C450 224 470 262 466 300C462 334 446 356 420 366C404 372 392 378 380 376C370 382 356 380 346 378C334 384 318 382 306 378C294 384 278 382 266 376C254 380 242 378 234 372C214 372 190 366 170 350C150 330 146 296 150 270Z"/></clipPath>
+    <clipPath id="headClip"><path d="M176 232C154 214 120 216 104 234C90 242 66 250 54 256C44 260 40 270 46 278C52 288 64 294 80 296C100 304 130 312 160 314C178 312 190 300 192 284C194 262 188 244 176 232Z"/></clipPath>
+    <clipPath id="hindClip"><path d="M360 300C390 268 440 262 462 290C474 320 460 352 446 372C440 400 438 430 440 452C442 458 446 462 448 465L380 465C374 462 374 456 378 448C382 420 378 392 366 370C352 350 346 322 360 300Z"/></clipPath>
+    <clipPath id="frontClip"><path d="M168 318C166 360 168 404 172 436C170 448 160 452 155 458C153 463 156 465 162 465L238 465C238 450 236 420 238 390C240 360 244 330 250 310Z"/></clipPath>
+  </defs>
+<g data-centered="1" transform="translate(0 -75)">
+
+  <!-- дальние лапы -->
+  <path fill="url(#furD)" d="M238 340C240 380 242 420 244 450C244 458 242 462 240 465L294 465C294 450 292 420 292 390C292 370 294 355 298 345Z"/>
+  <path fill="url(#furD)" d="M328 340C334 380 334 420 332 450C332 458 330 462 328 465L386 465C382 440 382 400 378 360Z"/>
+  <path fill="none" stroke="#D9CBB4" stroke-width="2.4" stroke-linecap="round" opacity=".7" d="M244 462L240 467M252 462L249 467"/>
+
+  <!-- туловище -->
+  <path fill="url(#furU)" d="M160 250C186 214 214 194 246 192C280 192 300 208 330 212C360 214 390 204 416 212C450 224 470 262 466 300C462 334 446 356 420 366C404 372 392 378 380 376C370 382 356 380 346 378C334 384 318 382 306 378C294 384 278 382 266 376C254 380 242 378 234 372C214 372 190 366 170 350C150 330 146 296 150 270Z"/>
+  <g clip-path="url(#bodyClip)">
+    <path fill="#5E3B27" opacity=".45" filter="url(#soft)" d="M150 340C220 380 330 384 440 350L460 400L140 400Z"/>
+    <path fill="#5E3B27" opacity=".45" filter="url(#soft)" d="M150 300C170 316 190 312 200 290C210 310 200 340 170 344Z"/>
+    <!-- холка и спина: мягкий свет -->
+    <path fill="#fff" opacity=".22" filter="url(#soft)" d="M190 230C220 210 260 204 300 210C260 216 226 228 200 248Z"/>
+  </g>
+
+  <!-- ближняя задняя лапа -->
+  <path fill="url(#furU)" d="M360 300C390 268 440 262 462 290C474 320 460 352 446 372C440 400 438 430 440 452C442 458 446 462 448 465L380 465C374 462 374 456 378 448C382 420 378 392 366 370C352 350 346 322 360 300Z"/>
+  <g clip-path="url(#hindClip)">
+    <path fill="#5E3B27" opacity=".4" filter="url(#soft)" d="M350 330C356 360 372 380 380 420L340 440Z"/>
+    <path fill="#5E3B27" opacity=".4" filter="url(#soft)" d="M470 300C462 340 448 380 446 470L480 470Z"/>
+    <path fill="#fff" opacity=".12" filter="url(#soft)" d="M380 290C400 276 430 274 448 284C424 290 404 300 390 314Z"/>
+  </g>
+
+  <!-- ближняя передняя лапа -->
+  <path fill="url(#furU)" d="M168 318C166 360 168 404 172 436C170 448 160 452 155 458C153 463 156 465 162 465L238 465C238 450 236 420 238 390C240 360 244 330 250 310Z"/>
+  <g clip-path="url(#frontClip)">
+    <path fill="#5E3B27" opacity=".45" filter="url(#soft)" d="M244 320C232 360 230 420 236 470L260 470L260 320Z"/>
+  </g>
+  <!-- когти -->
+  <path fill="none" stroke="#E6D8C2" stroke-width="3" stroke-linecap="round" d="M160 458C156 460 153 463 152 467M171 460C168 462 166 465 165 468M182 461C180 463 179 466 179 468M382 459C379 462 378 465 378 468M392 460C390 463 390 466 390 468"/>
+
+  <!-- уши -->
+  <circle cx="142" cy="220" r="12" fill="url(#furD)"/>
+  <circle cx="166" cy="222" r="15" fill="url(#furU)"/>
+  <circle cx="167" cy="224" r="8" fill="#6A442E"/>
+
+  <!-- голова -->
+  <path fill="url(#furU)" d="M176 232C154 214 120 216 104 234C90 242 66 250 54 256C44 260 40 270 46 278C52 288 64 294 80 296C100 304 130 312 160 314C178 312 190 300 192 284C194 262 188 244 176 232Z"/>
+  <g clip-path="url(#headClip)">
+    <!-- светлая морда -->
+    <path fill="url(#muzzle)" filter="url(#soft2)" d="M36 250L98 234C104 254 104 276 116 302L36 302Z"/>
+    <path fill="#5E3B27" opacity=".4" filter="url(#soft)" d="M80 300C120 314 170 316 196 296L200 330L70 330Z"/>
+    <path fill="#fff" opacity=".25" filter="url(#soft2)" d="M118 230C134 222 154 222 168 228C150 230 134 236 124 246C118 244 114 236 118 230Z"/>
+  </g>
+  <!-- нос и пасть -->
+  <path fill="url(#nose)" d="M42 268C42 260 48 255 56 255C63 255 67 260 67 266C67 273 61 278 53 278C46 278 42 274 42 268Z"/>
+  <ellipse cx="48" cy="270" rx="2.4" ry="3" fill="#140E0B"/>
+  <circle cx="56" cy="259" r="2" fill="#fff" opacity=".45"/>
+  <path fill="none" stroke="#7E5A40" stroke-width="2.4" stroke-linecap="round" d="M56 279C58 286 64 290 74 290C84 290 92 288 98 286"/>
+
+  <!-- глаз -->
+  <circle cx="110" cy="246" r="5" fill="#1E140F"/>
+  <circle cx="111.6" cy="244.4" r="1.6" fill="#fff"/>
+  <path fill="none" stroke="#6A442E" stroke-width="2" stroke-linecap="round" d="M103 243C107 239 113 239 117 242"/>
+</g>
+</svg>

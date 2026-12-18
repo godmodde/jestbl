@@ -1,5 +1,5 @@
 // «Детям»: 5 открытых тем по 6 жестов и «Игрушки» (готовится). В каждой теме 6 уроков-станций с разной механикой (ТЗ, п. 5, «Направление 03»).
-// Картинки — Microsoft Fluent Emoji 3D (MIT), public/pictures, источники — public/pictures/SOURCES.md.
+// Картинки — свои векторные (design/pictures/src → public/pictures, сборка design/pictures/render.mjs).
 // Мама и папа уже есть в content.mts — здесь только ссылки на их slug.
 import type { SignInput } from "./content.mts";
 

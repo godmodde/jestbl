@@ -194,8 +194,9 @@ test("взрослым: «Все слова А–Я» первой в библи
 test("детский мир: игра «Найди жест» дарит наклейку и открывает следующую игру", async ({ page }) => {
   await page.goto("/kids");
   await page.getByRole("button", { name: /Дети/ }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Семья" })).toBeVisible();
-  await page.getByRole("link", { name: /Играть: Найди жест/ }).click();
+  // Путь по темам (2026-12-10): тема — плашка с заголовком второго уровня, игры — шаги пути.
+  await expect(page.getByRole("heading", { level: 2, name: "Семья" })).toBeVisible();
+  await page.getByRole("region", { name: "Семья" }).getByRole("link", { name: /Играть: Найди жест/ }).click();
   const saved = page.waitForResponse((r) => r.url().endsWith("/lessons/semya-find/progress") && r.ok());
   for (let round = 0; round < 4; round++) {
     await expect(page.getByRole("list", { name: `Шаг ${round + 1} из 4` })).toBeVisible();
@@ -231,10 +232,11 @@ async function answerRounds(page: Page, total: number) {
 test("малыши 3–5: два варианта, без «Найди отличие» и букв, экзамен — звёзды в копилку", async ({ page }) => {
   await page.goto("/kids");
   await page.getByRole("button", { name: /Малыши/ }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Семья" })).toBeVisible();
+  // Путь по темам (2026-12-10): тема — плашка с заголовком второго уровня, игры — шаги пути.
+  await expect(page.getByRole("heading", { level: 2, name: "Семья" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Найди отличие/ })).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "Альбомы" })).toHaveCount(0);
-  await page.getByRole("link", { name: /Играть: Экзамен/ }).click();
+  await page.getByRole("region", { name: "Семья" }).getByRole("link", { name: /Играть: Экзамен/ }).click();
   const saved = page.waitForResponse((r) => r.url().endsWith("/api/v1/exams") && r.ok());
   await answerRounds(page, 4);
   await saved;
@@ -332,20 +334,27 @@ test("алфавит детям: обвести, найти букву, тест
 
 
 // Варианты макета: кнопка слева снизу; 2 — копия основного для отдельных правок (2026-11-29), вариант 3 «Плюш» удалён.
-test("варианты макета: вариант 2 — та же раскладка, что основной", async ({ page }) => {
+test("варианты макета: смена палитры сохраняет раскладку и выбор", async ({ page }) => {
   await page.goto("/kids");
   await page.getByRole("button", { name: /Дети/ }).click();
-  await expect(page.getByRole("link", { name: /Играть: Найди жест/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Семья" }).getByRole("link", { name: /Играть: Найди жест/ })).toBeVisible();
   await page.getByRole("button", { name: "Варианты" }).click();
-  await page.getByRole("dialog", { name: "Варианты макета" }).getByRole("button", { name: /Вариант 2/ }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-v", "2");
+  const choices = page.getByRole("dialog", { name: "Варианты макета" }).getByRole("button");
+  await expect(choices).toHaveCount(6);
+  for (const v of [2, 3, 4, 5, 6, 1, 2]) {
+    await choices.nth(v - 1).click();
+    await expect(page.locator("html")).toHaveAttribute("data-v", String(v));
+    await expect(choices.nth(v - 1)).toHaveAttribute("aria-pressed", "true");
+  }
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("link", { name: /Играть: Найди жест/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Семья" }).getByRole("link", { name: /Играть: Найди жест/ })).toBeVisible();
 });
 
 // «Учиться» по схеме заказчика (2026-11-19): три блока по возрасту с ценой; детский блок открывается сразу с возрастом.
-test("учиться: блоки по возрасту, «Открыть» малышей — без вопроса о возрасте", async ({ page }) => {
+test("учиться: блоки по возрасту, «Открыть» малышей — без вопроса о возрасте", async ({ page, isMobile, baseURL }) => {
+  await page.context().addCookies([{ name: "vidno_variant", value: isMobile ? "6" : "5", url: baseURL! }]);
   await page.goto("/learn");
+  await expect(page.locator("html")).toHaveAttribute("data-v", isMobile ? "6" : "5");
   // «Давай попробуем» (заказчик 2026-11-20): плашки-превью «Для детей» и «Для взрослых», по «Попробовать» — окно с упражнением:
   // сначала знакомство с тремя жестами (видео и значение), потом проверка — узнать те же жесты. Новичок не угадывает: ответ он видел.
   await expect(page.getByRole("heading", { level: 1, name: "Давай попробуем" })).toBeVisible();
@@ -358,10 +367,14 @@ test("учиться: блоки по возрасту, «Открыть» ма�
   }
   for (let step = 4; step <= 6; step++) {
     await expect(adult.getByRole("list", { name: `Шаг ${step} из 6` })).toBeVisible();
+    // У каждого вопроса свой набор кнопок. После верного ответа он может уже исчезнуть.
     const options = adult.getByRole("group", { name: "Что означает жест?" }).getByRole("button");
-    // Неверный ответ оставляет на месте, верный блокирует варианты до следующего шага.
-    for (let n = 0; n < 3 && !(await options.first().isDisabled()); n++) await options.nth(n).click();
-    await page.waitForTimeout(1100);
+    await expect(options).toHaveCount(3);
+    const question = await options.elementHandles();
+    for (const button of question) {
+      if (await button.evaluate((el) => !el.isConnected || (el instanceof HTMLButtonElement && el.disabled))) break;
+      await button.click();
+    }
   }
   await expect(adult.getByRole("link", { name: /Продолжить урок/ })).toHaveAttribute("href", "/learn/zdorovaemsya");
   await page.keyboard.press("Escape");

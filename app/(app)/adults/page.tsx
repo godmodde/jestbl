@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Icon } from "@/components/ui";
+import { LearningPath, type PathUnit } from "@/components/learning-path";
 import { getLearnHome } from "@/lib/data";
 import { currentDevice } from "@/lib/device-server";
 import { getLibrary, KIND_TITLES } from "@/lib/directions";
@@ -39,8 +39,13 @@ function CategoryTile({ c, wide = false }: { c: Category; wide?: boolean }) {
 export default async function AdultsPage() {
   const device = await currentDevice();
   const [{ topics }, { categories, kinds, all }] = await Promise.all([getLearnHome(device), getLibrary(device)]);
-  const topic = topics.find((t) => t.status === "open") ?? topics[0];
-  const later = topics.filter((t) => t.status === "soon");
+  const course: PathUnit[] = topics.map((t, i) => ({
+    key: t.slug, plainTitle: t.title, tone: (["c", "a", "b", "d"] as const)[i % 4],
+    title: <span className="puffy puffy-lg" style={{ "--tile-ink": "var(--lp-ink)", whiteSpace: "normal" } as React.CSSProperties}>{t.title}</span>,
+    subtitle: `${t.lessons.length} ${plural(t.lessons.length, ["урок", "урока", "уроков"])} · ${t.lessons.reduce((n, l) => n + l.signCount, 0)} жестов`,
+    soon: t.status === "soon" || !t.lessons.length,
+    nodes: t.lessons.map((l) => ({ key: l.slug, kind: "lesson", title: l.title, href: `/learn/${l.slug}`, done: l.completed, open: t.status === "open" })),
+  }));
   // Первая — «Все слова А–Я», дальше сферы жизни по разделам (сверка с заказчиком 2026-11-10): кому как удобнее учить.
   const spheres = categories.filter((c) => c.slug !== "alfavit");
   const grouped = SECTIONS.map((s) => ({ ...s, items: s.slugs.map((slug) => spheres.find((c) => c.slug === slug)).filter((c) => c !== undefined) }));
@@ -54,27 +59,12 @@ export default async function AdultsPage() {
         <p className="m-0 max-w-[48ch] text-[17px] text-ink-2">От первых жестов к фразам и разговору.</p>
       </header>
 
-      <section aria-labelledby="course" className="grid gap-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 id="course" className="m-0 font-display text-[28px] font-semibold tracking-[-0.02em]">Курс «{topic.title}»</h2>
-          {later.length > 0 && <p className="m-0 text-sm text-muted">Дальше готовятся: {later.map((t) => t.title).join(" · ")}</p>}
-        </div>
-        <ol className="tiles m-0 grid list-none gap-5 p-0 sm:grid-cols-2 xl:grid-cols-4">
-          {topic.lessons.map((l) => (
-            <li key={l.slug}>
-              <Link href={`/learn/${l.slug}`}
-                className={`grid h-full content-start gap-3 rounded-md p-4 transition-colors ${l.completed ? "bg-accent-soft hover:bg-stage-deep" : "bg-surface hover:bg-track"}`}>
-                <span className={`grid size-10 place-content-center rounded-full font-semibold tabular-nums ${l.completed ? "bg-accent text-white" : "border-[1.5px] border-line"}`}>
-                  {l.completed ? <Icon name="check" /> : l.position}
-                </span>
-                <span className="grid gap-1">
-                  <span className="puffy font-display text-xl font-semibold tracking-[-0.015em]">{l.title}</span>
-                  <span className="text-sm text-ink-2">{l.completed ? "Пройден" : l.step > 0 ? `Шаг ${l.step + 1} из ${l.totalSteps}` : `${l.signCount} жестов`}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+      {/* Курс — путь по темам (заказчик 2026-12-10: «уроки списком не нравятся — как в Duolingo»): урок — шаг, рядом его название. */}
+      <section aria-labelledby="course" className="grid gap-8">
+        <h2 id="course" className="m-0 font-display text-[28px] font-semibold tracking-[-0.02em]">Курс</h2>
+        <LearningPath units={course} labels>
+          <p className="m-0 font-display text-lg font-semibold">Темы курса</p>
+        </LearningPath>
       </section>
 
       <section aria-labelledby="library" className="grid gap-6">

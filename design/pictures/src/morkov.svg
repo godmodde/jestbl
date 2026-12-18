@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="root" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#F8A65A"/><stop offset=".55" stop-color="#EC8538"/><stop offset="1" stop-color="#D2652A"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CCB6A"/><stop offset="1" stop-color="#5E9A3C"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="c"><path d="M-58 6C-58 -8 -34 -14 0 -14C34 -14 58 -8 58 6C60 96 34 206 6 296C3 304 -3 304 -6 296C-36 206 -60 96 -58 6Z"/></clipPath>
+  </defs>
+  <g transform="translate(279 216) rotate(35)">
+    <!-- ботва -->
+    <g fill="none" stroke="#6FA444" stroke-width="6" stroke-linecap="round">
+        <path d="M-6 -4C-16 -50 -34 -92 -62 -126"/>
+        <path d="M-2 -4C-6 -58 -12 -108 -18 -150"/>
+        <path d="M3 -4C8 -56 18 -100 34 -140"/>
+        <path d="M6 -4C22 -42 44 -78 72 -104"/>
+    </g>
+    <g fill="url(#leaf)">
+        <path transform="translate(-23 -60) rotate(-160) scale(1.17)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-23 -60) rotate(-64) scale(1.17)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-32 -79) rotate(-165) scale(1.07)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-32 -79) rotate(-69) scale(1.07)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-42 -98) rotate(-169) scale(0.97)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-42 -98) rotate(-73) scale(0.97)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-52 -113) rotate(-174) scale(0.89)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-52 -113) rotate(-78) scale(0.89)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-62 -126) rotate(-129) scale(.95)" d="M-4 0C4 -9 18 -9 28 0C18 9 4 9 -4 0Z"/>
+        <path transform="translate(-8 -70) rotate(-144) scale(1.17)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-8 -70) rotate(-48) scale(1.17)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-11 -93) rotate(-145) scale(1.07)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-11 -93) rotate(-49) scale(1.07)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-13 -116) rotate(-145) scale(0.97)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-13 -116) rotate(-49) scale(0.97)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-16 -135) rotate(-146) scale(0.89)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-16 -135) rotate(-50) scale(0.89)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(-18 -150) rotate(-98) scale(.95)" d="M-4 0C4 -9 18 -9 28 0C18 9 4 9 -4 0Z"/>
+        <path transform="translate(12 -66) rotate(-126) scale(1.17)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(12 -66) rotate(-30) scale(1.17)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(17 -87) rotate(-124) scale(1.07)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(17 -87) rotate(-28) scale(1.07)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(23 -108) rotate(-121) scale(0.97)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(23 -108) rotate(-25) scale(0.97)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(28 -125) rotate(-118) scale(0.89)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(28 -125) rotate(-22) scale(0.89)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(34 -140) rotate(-68) scale(.95)" d="M-4 0C4 -9 18 -9 28 0C18 9 4 9 -4 0Z"/>
+        <path transform="translate(29 -50) rotate(-107) scale(1.17)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(29 -50) rotate(-11) scale(1.17)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(40 -67) rotate(-103) scale(1.07)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(40 -67) rotate(-7) scale(1.07)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(51 -82) rotate(-99) scale(0.97)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(51 -82) rotate(-3) scale(0.97)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(62 -94) rotate(-95) scale(0.89)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(62 -94) rotate(1) scale(0.89)" d="M0 0C6 -9 18 -10 28 0C18 10 6 9 0 0Z"/>
+        <path transform="translate(72 -104) rotate(-43) scale(.95)" d="M-4 0C4 -9 18 -9 28 0C18 9 4 9 -4 0Z"/>
+    </g>
+    <!-- корнеплод -->
+    <path fill="url(#root)" d="M-58 6C-58 -8 -34 -14 0 -14C34 -14 58 -8 58 6C60 96 34 206 6 296C3 304 -3 304 -6 296C-36 206 -60 96 -58 6Z"/>
+    <g clip-path="url(#c)">
+      <path fill="#B04E1C" opacity=".45" filter="url(#soft)" d="M38 -20C70 80 40 210 8 310L90 310L90 -20Z"/>
+      <path fill="none" stroke="#C25A22" stroke-width="3" stroke-linecap="round" opacity=".55" d="M-46 52C-32 58 -18 58 -8 54M12 92C24 96 36 94 46 88M-40 132C-28 138 -16 138 -6 134M8 172C18 176 28 174 36 168M-26 212C-18 216 -10 216 -4 212M4 248C10 250 16 248 20 244"/>
+      <path fill="#fff" opacity=".45" filter="url(#soft2)" d="M-40 24C-46 80 -36 150 -20 206C-38 168 -52 100 -50 50C-50 34 -40 18 -40 24Z"/>
+      <ellipse cx="0" cy="-10" rx="30" ry="10" fill="#C9772E" opacity=".6"/>
+    </g>
+    <ellipse cx="0" cy="-10" rx="16" ry="6" fill="#7FA64A"/>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="petal" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#F7949A"/><stop offset=".6" stop-color="#E8606E"/><stop offset="1" stop-color="#CF4560"/></linearGradient>
+    <linearGradient id="petalB" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#E9707C"/><stop offset="1" stop-color="#BD3B55"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A2CB72"/><stop offset="1" stop-color="#5A9440"/></linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8DBD5C"/><stop offset="1" stop-color="#5A8E3C"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="front"><path d="M256 254C204 252 184 212 186 160C188 118 214 88 256 70C298 88 324 118 326 160C328 212 308 252 256 254Z"/></clipPath>
+  </defs>
+  <!-- стебель -->
+  <path fill="url(#stem)" d="M248 246C251 320 246 400 250 466L264 466C260 400 265 320 264 246Z"/>
+  <!-- листья -->
+  <path fill="url(#leaf)" d="M256 462C190 450 140 390 132 320C130 290 128 268 124 248C162 266 200 300 222 352C238 390 248 426 258 452Z"/>
+  <path fill="none" stroke="#4E8530" stroke-width="2.4" stroke-linecap="round" opacity=".6" d="M132 262C164 316 204 392 252 456"/>
+  <path fill="url(#leaf)" d="M256 462C322 450 366 396 374 326C376 304 380 290 390 276C352 290 314 330 296 372C282 406 270 434 254 452Z"/>
+  <path fill="none" stroke="#4E8530" stroke-width="2.4" stroke-linecap="round" opacity=".6" d="M384 286C342 330 298 408 260 458"/>
+  <g transform="translate(256 254) scale(1.15) translate(-256 -254)">
+  <!-- тюльпан: боковые лепестки позади -->
+  <path fill="url(#petalB)" d="M250 252C196 248 166 206 170 146C172 116 182 94 196 78C224 98 244 136 250 180Z"/>
+  <path fill="url(#petalB)" d="M262 252C316 248 346 206 342 146C340 116 330 94 316 78C288 98 268 136 262 180Z"/>
+  <!-- передний лепесток -->
+  <path fill="url(#petal)" d="M256 254C204 252 184 212 186 160C188 118 214 88 256 70C298 88 324 118 326 160C328 212 308 252 256 254Z"/>
+  <g clip-path="url(#front)">
+    <path fill="#A8304A" opacity=".4" filter="url(#soft)" d="M180 210C210 250 300 256 334 206L340 270L170 270Z"/>
+    <path fill="#A8304A" opacity=".3" filter="url(#soft)" d="M320 120C340 170 330 230 300 260L350 270L350 110Z"/>
+    <path fill="none" stroke="#C94660" stroke-width="2" stroke-linecap="round" opacity=".45" d="M256 100C254 150 254 200 256 248M232 120C224 160 224 200 234 240M280 120C288 160 288 200 278 240"/>
+    <path fill="#fff" opacity=".5" filter="url(#soft2)" d="M206 150C212 124 228 104 246 96C232 116 222 140 220 170C212 176 204 166 206 150Z"/>
+  </g>
+  </g>
+</svg>

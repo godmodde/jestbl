@@ -1,0 +1,63 @@
+/* Палитры 60–30–10 по вариантам (вариант 1 — «Пион · Голубой · Эспрессо», вариант 2 — «Масло · Голубой · Шоколад» со сменой ролей) —
+   СНЯТЫ 2026-12-10 ночью: заказчик прислал скриншот пастельного варианта с градиентом — «примени на этот вариант 2 варианта пушистый и подушечный»,
+   оба варианта как на скриншоте, разница только в шрифте. Вернуть: вставить файл в конец app/globals.css. Фон в этой версии уже градиентный
+   (рецепт сплошного фона — в шапке ниже). Не подключается. */
+/* ── Палитры 60–30–10 по вариантам (заказчик 2026-12-10: «а теперь примени те палитры для вариации»). Вариант 1 (пушистый) —
+   «Peony · Blue · Espresso», вариант 2 (подушечный) — «Blue · Butter · Chocopie» со сменой ролей. Источники: design/palitra-peony-60-30-10.css
+   и design/palitra-60-30-10.css; здесь те же правила, но каждое под своим вариантом.
+   Фон — прежний пастельный градиент (заказчик 2026-12-10: «варик с фоновым градиентом, но плашки сохрани в том же стиле»): сплошной фон палитры
+   (--color-paper пион / масло, body без пятен) снят, бумага — как до палитр (#FAF7F3). Вернуть сплошной фон: в блоки ниже
+   --color-paper: var(--pal-bg) / var(--pal-butter) и [data-v="N"] body { background: … } [data-v="N"] body::before { content: none; }. */
+
+/* Вариант 1 — фон градиент (пион палитры — в смесях линий и подложек), 30 % голубой (плашки, карточки тем, шаги пути), 10 % эспрессо (текст, кнопки, акценты). */
+[data-v="1"] {
+  --pal-bg: #F4C9D6; --pal-plate: #C5DBE9; --pal-ink: #3E2723;
+  --color-shade: var(--pal-plate); --color-surface: #FFF8FA;
+  --color-ink: var(--pal-ink); --color-ink-2: color-mix(in oklab, var(--pal-ink) 84%, var(--pal-bg));
+  --color-muted: color-mix(in oklab, var(--pal-ink) 70%, var(--pal-bg));
+  --color-line: color-mix(in oklab, var(--pal-ink) 16%, var(--pal-bg)); --color-track: color-mix(in oklab, var(--pal-ink) 9%, var(--pal-bg));
+  --color-frame: color-mix(in oklab, var(--pal-ink) 10%, var(--pal-plate));
+  --color-accent: var(--pal-ink); --color-accent-strong: #2A1A17; --color-accent-soft: var(--pal-plate);
+  --color-stage: var(--pal-plate); --color-stage-deep: color-mix(in oklab, var(--pal-plate) 86%, var(--pal-ink));
+  --plush-a: var(--pal-plate); --plush-b: var(--pal-plate); --plush-c: var(--pal-plate); --plush-d: var(--pal-plate); --plush-base: var(--pal-bg); --plush-spot: var(--pal-ink);
+  --ink-a: var(--pal-ink); --ink-b: var(--pal-ink); --ink-c: var(--pal-ink); --ink-d: var(--pal-ink);
+}
+/* Плашки — «подушка» варианта 2 (заказчик 2026-12-10: «плашки слева должны быть в стиле правого варианта»), голубые по палитре. */
+[data-v="1"] .trial-dialog .trial-panel { background: var(--color-surface); }
+
+/* Вариант 2 — фон градиент (масляный — текст на шоколадных плашках и метки), 30 % шоколадные плашки, баннеры тем и шаги пути с масляным текстом,
+   10 % голубые кнопки, активный пункт меню, пройденные шаги и метки с шоколадным текстом. Основной текст на фоне — шоколадный. */
+[data-v="2"] {
+  --pal-blue: #C4DAE8; --pal-butter: #FEEFB8; --pal-choco: #432F2E;
+  --color-shade: var(--pal-blue); --color-surface: #FFFDF6;
+  --color-ink: var(--pal-choco); --color-ink-2: color-mix(in oklab, var(--pal-choco) 84%, var(--pal-butter));
+  --color-muted: color-mix(in oklab, var(--pal-choco) 70%, var(--pal-butter));
+  --color-line: color-mix(in oklab, var(--pal-choco) 16%, var(--pal-butter)); --color-track: color-mix(in oklab, var(--pal-choco) 9%, var(--pal-butter));
+  --color-frame: color-mix(in oklab, var(--pal-choco) 10%, var(--pal-blue));
+  --color-accent: var(--pal-blue); --color-accent-strong: color-mix(in oklab, var(--pal-blue) 82%, var(--pal-choco)); --color-accent-soft: color-mix(in oklab, var(--pal-blue) 55%, var(--pal-butter));
+  --color-stage: var(--pal-choco); --color-stage-deep: color-mix(in oklab, var(--pal-choco) 85%, black);
+  --plush-a: var(--pal-choco); --plush-b: var(--pal-choco); --plush-c: var(--pal-choco); --plush-d: var(--pal-choco); --plush-base: var(--pal-butter); --plush-spot: var(--pal-choco);
+  --ink-a: var(--pal-butter); --ink-b: var(--pal-butter); --ink-c: var(--pal-butter); --ink-d: var(--pal-butter);
+}
+/* Кнопки и метки акцента — голубые с шоколадным текстом (в разметке у них светлый текст под тёмную кнопку). */
+[data-v="2"] :is(.bg-accent, .bg-accent-strong, .bg-ink, [class*="bg-[var(--tone-ink)]"], [class*="bg-[var(--btn-bg"]) { background-color: var(--pal-blue); color: var(--pal-choco); }
+[data-v="2"] :is(.hover\:bg-accent-strong, .hover\:bg-ink):hover { background-color: color-mix(in oklab, var(--pal-blue) 82%, var(--pal-choco)); color: var(--pal-choco); }
+[data-v="2"] .tiles > li > a .bg-accent { background: var(--pal-blue); color: var(--pal-choco); }
+[data-v="2"] :is(.topic-card, .block-card) { --btn-bg: var(--pal-blue); }
+/* Метки на шоколадных плашках (возраст, «с нуля») — масляная подложка, шоколадный текст. */
+[data-v="2"] .trial-panel [class*="bg-white/75"] { background: var(--pal-butter); color: var(--pal-choco); }
+/* Путь: пройденный шаг — голубой с шоколадной галочкой, подсказка «Играть» и кнопка «Слова темы» — шоколадным по светлому. */
+[data-v="2"] .lp-node[data-state="done"] { color: var(--pal-choco); background: radial-gradient(120% 90% at 50% 18%, color-mix(in oklch, var(--pal-blue) 55%, white), var(--pal-blue) 70%);
+  box-shadow: 0 7px 0 color-mix(in oklch, var(--pal-blue) 62%, var(--pal-choco)), 0 18px 26px -16px rgb(67 47 46 / .45); }
+[data-v="2"] .lp-node[data-state="open"] { box-shadow: 0 7px 0 color-mix(in oklch, var(--lp-bg) 70%, black), 0 18px 26px -16px rgb(67 47 46 / .5); }
+[data-v="2"] :is(.lp-bubble, .lp-words) { color: var(--pal-choco); }
+[data-v="2"] .lp-words { background: var(--pal-butter); }
+[data-v="2"] .lp-step[data-current] .lp-node { outline-color: color-mix(in oklch, var(--pal-blue) 80%, transparent); }
+/* Активный пункт меню платформы — голубой с шоколадным текстом. */
+[data-v="2"] [class*="aria-[current=page]:bg-ink"][aria-current="page"] { background-color: var(--pal-blue); color: var(--pal-choco); }
+/* Звёзды темы на шоколадном баннере: пустая звезда — приглушённым масляным (серый на тёмном не виден). */
+[data-v="2"] .lp-banner .text-muted { color: color-mix(in oklab, var(--pal-butter) 70%, transparent); }
+/* Выбранное слово в альбоме темы — голубым (подложка stage здесь шоколадная, и тёмная подпись на ней пропадала). */
+[data-v="2"] [class*="aria-pressed:bg-stage"][aria-pressed="true"] { background-color: var(--pal-blue); }
+/* Вещи мишки — кнопки, значит голубые (10 %): закрытые на шоколаде с прозрачностью выходили мутно-коричневыми. */
+[data-v="2"] [aria-labelledby="wardrobe"] .plush-pad { --pad: var(--pal-blue) !important; --tone-ink: var(--pal-choco); }

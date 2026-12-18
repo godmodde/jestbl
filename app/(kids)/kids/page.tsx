@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 
-import { KidsAlbum } from "@/components/kids-album";
-import { currentAge, currentDevice } from "@/lib/device-server";
-import { getKids } from "@/lib/directions";
+import { KidsPath } from "@/components/kids-path";
+import { currentAge, currentDevice, currentWear } from "@/lib/device-server";
+import { getKids, getStarBank } from "@/lib/directions";
 
 export const metadata: Metadata = { title: "Детям" };
 
-// Альбом открывается на теме, где ребёнок остановился.
+// Путь по темам (заказчик 2026-12-10: «как в Duolingo — от темы к теме»); текущий шаг — первая непройденная игра.
 export default async function KidsPage() {
   const small = (await currentAge()) === "small";
-  const topics = await getKids(await currentDevice(), "kids", small);
-  const open = topics.filter((t) => t.open);
-  if (!open.length) return <p className="m-0 py-20 text-center text-ink-2">Темы готовятся.</p>;
-  const current = open.find((t) => t.stations.some((s) => !s.completed)) ?? open.at(-1)!;
-  // Варианты макета 2 и 3 — альбом по наброску Леры.
-  return <KidsAlbum topics={topics} current={current.slug} small={small} />;
+  const device = await currentDevice();
+  const [topics, bank] = await Promise.all([getKids(device, "kids", small), getStarBank(device)]);
+  if (!topics.some((t) => t.open)) return <p className="m-0 py-20 text-center text-ink-2">Темы готовятся.</p>;
+  return <KidsPath topics={topics} world="kids" small={small} wear={await currentWear(bank)} />;
 }

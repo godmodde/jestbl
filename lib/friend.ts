@@ -1,7 +1,7 @@
 // Мишка-друг и его вещи (договор, п. 2 и 3: персонаж, инвентарь, настройка в кабинете; решения заказчика 2026-11-20).
 // Персонаж один — мишка из игр. Вещь открывается навсегда, когда в копилке набралось её число звёзд: ничего не тратится,
 // звёзды дают только экзамены (за учёбу, а не за клики). Надетое хранится в cookie устройства, как возраст.
-// Картинки — Microsoft Fluent Emoji 3D (MIT), public/kids/items/; места — в процентах картинки мишки 256×256.
+// Картинки — свои векторные, design/pictures/src → public/kids/items/; места — в процентах картинки мишки (квадрат).
 
 export const FRIEND_COOKIE = "vidno_friend";
 
@@ -13,15 +13,15 @@ export type Item = {
 };
 
 export const ITEMS: Item[] = [
-  { id: "bow", title: "Бантик", slot: "ear", stars: 0, x: 69, y: 12, w: 28, r: 16 },
-  { id: "cap", title: "Кепка", slot: "head", stars: 3, x: 49, y: 3, w: 50, r: -8 },
-  { id: "glasses", title: "Очки", slot: "eyes", stars: 6, x: 50, y: 28, w: 44 },
-  { id: "scarf", title: "Шарф", slot: "neck", stars: 10, x: 50, y: 63, w: 48 },
-  { id: "balloon", title: "Шарик", slot: "paw", stars: 15, x: 99, y: 46, w: 46 },
-  { id: "sunglasses", title: "Тёмные очки", slot: "eyes", stars: 20, x: 50, y: 28, w: 44 },
-  { id: "tophat", title: "Цилиндр", slot: "head", stars: 30, x: 50, y: 0, w: 44, r: 6 },
-  { id: "wand", title: "Волшебная палочка", slot: "paw", stars: 40, x: 2, y: 54, w: 46, flip: true },
-  { id: "crown", title: "Корона", slot: "head", stars: 50, x: 50, y: 1, w: 44 },
+  { id: "bow", title: "Бантик", slot: "ear", stars: 0, x: 67, y: 16, w: 26, r: 15 },
+  { id: "cap", title: "Кепка", slot: "head", stars: 3, x: 52, y: 7, w: 56, r: 8 },
+  { id: "glasses", title: "Очки", slot: "eyes", stars: 6, x: 50, y: 26, w: 40 },
+  { id: "scarf", title: "Шарф", slot: "neck", stars: 10, x: 50, y: 59, w: 42 },
+  { id: "balloon", title: "Шарик", slot: "paw", stars: 15, x: 88, y: 44, w: 52 },
+  { id: "sunglasses", title: "Тёмные очки", slot: "eyes", stars: 20, x: 50, y: 26, w: 40 },
+  { id: "tophat", title: "Цилиндр", slot: "head", stars: 30, x: 50, y: 3, w: 42, r: 6 },
+  { id: "wand", title: "Волшебная палочка", slot: "paw", stars: 40, x: 12, y: 53, w: 46, flip: true },
+  { id: "crown", title: "Корона", slot: "head", stars: 50, x: 50, y: 5, w: 42 },
 ];
 
 const byId = new Map(ITEMS.map((i) => [i.id, i]));

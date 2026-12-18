@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="knit" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#F5C9D8"/><stop offset="1" stop-color="#DD93AE"/></linearGradient>
+    <linearGradient id="knitD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7A6BE"/><stop offset="1" stop-color="#CD7E9C"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.3"/></filter>
+    <clipPath id="band"><path d="M174 222C196 238 226 244 256 244C286 244 316 238 338 222C346 230 345 244 336 252C314 268 286 276 256 276C226 276 198 268 176 252C167 244 166 230 174 222Z"/></clipPath>
+    <clipPath id="tailA"><path d="M198 256L236 262C238 300 236 340 232 370L194 372C192 336 194 296 198 256Z"/></clipPath>
+    <clipPath id="tailB"><path d="M214 244L252 250C258 290 264 330 268 362L230 370C226 330 220 290 214 244Z"/></clipPath>
+  </defs>
+  <!-- нарисован в координатах мишки (friend.svg) и увеличен: верх ворота повторяет подбородок -->
+  <g transform="translate(256 256) scale(2.381) translate(-256 -302.08)">
+    <!-- задний конец -->
+    <path fill="url(#knitD)" d="M198 256L236 262C238 300 236 340 232 370L194 372C192 336 194 296 198 256Z"/>
+    <g clip-path="url(#tailA)">
+      <path fill="#FBF0E8" d="M190 330L240 328L240 338L190 340ZM190 348L240 346L240 354L190 356Z"/>
+      <path fill="none" stroke="#B86E8C" stroke-width="1.1" stroke-linecap="round" opacity=".35" d="M206 262L203 370M216 262L214 370M226 262L225 370"/>
+      <path fill="#9E5676" opacity=".4" filter="url(#soft)" d="M190 250L240 256L240 290L190 284Z"/>
+    </g>
+    <!-- ворот вокруг шеи -->
+    <path fill="url(#knit)" d="M174 222C196 238 226 244 256 244C286 244 316 238 338 222C346 230 345 244 336 252C314 268 286 276 256 276C226 276 198 268 176 252C167 244 166 230 174 222Z"/>
+    <g clip-path="url(#band)">
+      <path fill="none" stroke="#C47896" stroke-width="1.1" stroke-linecap="round" opacity=".45" d="M172 232C198 250 226 256 256 256C286 256 314 250 340 232M174 242C198 260 226 266 256 266C286 266 314 260 338 242"/>
+      <path fill="#9E5676" opacity=".4" filter="url(#soft)" d="M160 256C200 280 312 280 352 256L352 290L160 290Z"/>
+      <path fill="#9E5676" opacity=".35" filter="url(#soft)" d="M330 216C350 236 344 256 320 270L360 270L360 216Z"/>
+      <path fill="#fff" opacity=".35" filter="url(#soft2)" d="M184 232C206 244 230 248 250 248C230 252 204 250 184 240Z"/>
+    </g>
+    <!-- передний конец, перекинут через ворот -->
+    <path fill="url(#knit)" d="M214 244L252 250C258 290 264 330 268 362L230 370C226 330 220 290 214 244Z"/>
+    <g clip-path="url(#tailB)">
+      <path fill="#FBF0E8" d="M210 322L270 314L272 324L212 332ZM212 340L272 332L274 340L214 348Z"/>
+      <path fill="none" stroke="#C47896" stroke-width="1.1" stroke-linecap="round" opacity=".4" d="M224 248L240 368M233 249L249 366M242 250L258 364"/>
+      <path fill="#9E5676" opacity=".45" filter="url(#soft)" d="M210 240L256 246L258 262L212 258Z"/>
+      <path fill="#9E5676" opacity=".3" filter="url(#soft)" d="M262 250L274 366L284 366L272 250Z"/>
+    </g>
+    <!-- бахрома -->
+    <path fill="none" stroke="#D88BA8" stroke-width="2.6" stroke-linecap="round" d="M198 373L197 386M205 373L204 386M212 372L212 385M219 372L219 385M226 371L227 384"/>
+    <path fill="none" stroke="#E7A6BE" stroke-width="2.6" stroke-linecap="round" d="M234 370L235 383M241 368L243 381M248 367L250 380M255 366L257 379M262 364L265 377"/>
+  </g>
+</svg>

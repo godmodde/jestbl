@@ -1,0 +1,63 @@
+/* Палитра 60–30–10 («Blue · Butter · Chocopie», 2026-12-10) со сменой ролей голубого и шоколадного — СНЯТА с сайта по просьбе
+   заказчика 2026-12-10 («верни пока вариант палитры с фоновым градиентом, который был до всего этого»). Сохранена здесь, чтобы вернуть:
+   вставить этот файл целиком в конец app/globals.css (после блока «Пушистый шрифт по вариантам» — порядок важен). Не подключается. */
+/* ── Палитра 60–30–10 (заказчик 2026-12-10, референс «Blue · Butter · Chocopie»: «цвета задников и элементов как на картинке,
+   без градиента на фоне»; весь сайт — оба варианта и главная). 60 % — масляный #FEEFB8: фон страницы, сплошной, без пятен;
+   30 % — голубой #C4DAE8: плашки, карточки тем, полосы разделов; 10 % — шоколадный #432F2E: текст, кнопки, активное, акценты.
+   Линии, приглушённый текст и подложки выбранного — смеси тех же трёх цветов, новых оттенков нет. Карточки с содержимым и окна —
+   тёплый почти белый (нейтраль, окна белые по просьбе заказчика 2026-11-20). Пушистые буквы и логотип — свои цвета (иллюстрация). */
+:is([data-v="1"], [data-v="2"]) {
+  --pal-blue: #C4DAE8; --pal-butter: #FEEFB8; --pal-choco: #432F2E;
+  --color-paper: var(--pal-butter); --color-shade: var(--pal-blue); --color-surface: #FFFDF6;
+  --color-ink: var(--pal-choco); --color-ink-2: color-mix(in oklab, var(--pal-choco) 84%, var(--pal-butter));
+  --color-muted: color-mix(in oklab, var(--pal-choco) 70%, var(--pal-butter));
+  --color-line: color-mix(in oklab, var(--pal-choco) 16%, var(--pal-butter)); --color-track: color-mix(in oklab, var(--pal-choco) 9%, var(--pal-butter));
+  --color-frame: color-mix(in oklab, var(--pal-choco) 10%, var(--pal-blue));
+  --color-accent: var(--pal-choco); --color-accent-strong: #2C1E1D; --color-accent-soft: var(--pal-blue);
+  --color-stage: var(--pal-blue); --color-stage-deep: color-mix(in oklab, var(--pal-blue) 86%, var(--pal-choco));
+  --plush-a: var(--pal-blue); --plush-b: var(--pal-blue); --plush-c: var(--pal-blue); --plush-d: var(--pal-blue); --plush-base: var(--pal-butter); --plush-spot: var(--pal-choco);
+  --ink-a: var(--pal-choco); --ink-b: var(--pal-choco); --ink-c: var(--pal-choco); --ink-d: var(--pal-choco);
+}
+:is([data-v="1"], [data-v="2"]) body { background: var(--pal-butter); }
+:is([data-v="1"], [data-v="2"]) body::before { content: none; }
+/* Вариант 1 на сплошном масляном фоне: полупрозрачное стекло смешивало голубой с жёлтым — плашки выходили серыми.
+   Плашки — плотный голубой палитры с лёгким бликом сверху, без размытия (размывать под ними нечего). Окно упражнения остаётся белым. */
+[data-v="1"] :is(.tiles > li > a, .station-tile, .trial-panel, .hello-panel),
+[data-v="1"] :is(.plush-pad, .plush-pad.rounded-full, .plush-pad.block-card)::before {
+  background: linear-gradient(180deg, rgb(255 255 255 / .34) 0%, rgb(255 255 255 / .08) 45%, rgb(255 255 255 / 0) 100%), var(--glass-tint, var(--pal-blue));
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+[data-v="1"] .trial-dialog .trial-panel { background: var(--color-surface); }
+
+
+/* ── Голубой и шоколадный меняются местами (заказчик 2026-12-10): 60 % — масляный фон (как был), 30 % — шоколадные плашки, карточки,
+   баннеры тем и шаги пути с масляным текстом (как полоса «Chocopie» на референсе), 10 % — голубые кнопки, активный пункт меню,
+   пройденные шаги и метки с шоколадным текстом. Основной текст на масляном фоне остаётся шоколадным — иначе не читается. */
+:is([data-v="1"], [data-v="2"]) {
+  --plush-a: var(--pal-choco); --plush-b: var(--pal-choco); --plush-c: var(--pal-choco); --plush-d: var(--pal-choco);
+  --ink-a: var(--pal-butter); --ink-b: var(--pal-butter); --ink-c: var(--pal-butter); --ink-d: var(--pal-butter);
+  --color-accent: var(--pal-blue); --color-accent-strong: color-mix(in oklab, var(--pal-blue) 82%, var(--pal-choco)); --color-accent-soft: color-mix(in oklab, var(--pal-blue) 55%, var(--pal-butter));
+  --color-stage: var(--pal-choco); --color-stage-deep: color-mix(in oklab, var(--pal-choco) 85%, black);
+}
+/* Кнопки и метки акцента — голубые с шоколадным текстом (у них в разметке белый/масляный текст под тёмную кнопку). */
+:is([data-v="1"], [data-v="2"]) :is(.bg-accent, .bg-accent-strong, .bg-ink, [class*="bg-[var(--tone-ink)]"], [class*="bg-[var(--btn-bg"]) { background-color: var(--pal-blue); color: var(--pal-choco); }
+:is([data-v="1"], [data-v="2"]) :is(.hover\:bg-accent-strong, .hover\:bg-ink):hover { background-color: color-mix(in oklab, var(--pal-blue) 82%, var(--pal-choco)); color: var(--pal-choco); }
+:is([data-v="1"], [data-v="2"]) .tiles > li > a .bg-accent { background: var(--pal-blue); color: var(--pal-choco); }
+:is([data-v="1"], [data-v="2"]) :is(.topic-card, .block-card) { --btn-bg: var(--pal-blue); }
+/* Метки на шоколадных плашках (возраст, «с нуля») — светлая подложка, шоколадный текст. */
+:is([data-v="1"], [data-v="2"]) .trial-panel [class*="bg-white/75"] { background: var(--pal-butter); color: var(--pal-choco); }
+/* Путь: пройденный шаг — голубой с шоколадной галочкой, подсказка «Играть» и кнопка «Слова темы» — шоколадным по светлому. */
+.lp-node[data-state="done"] { color: var(--pal-choco, #432F2E); background: radial-gradient(120% 90% at 50% 18%, color-mix(in oklch, var(--pal-blue, #C4DAE8) 55%, white), var(--pal-blue, #C4DAE8) 70%);
+  box-shadow: 0 7px 0 color-mix(in oklch, var(--pal-blue, #C4DAE8) 62%, var(--pal-choco, #432F2E)), 0 18px 26px -16px rgb(67 47 46 / .45); }
+.lp-node[data-state="open"] { box-shadow: 0 7px 0 color-mix(in oklch, var(--lp-bg) 70%, black), 0 18px 26px -16px rgb(67 47 46 / .5); }
+.lp-bubble, .lp-words { color: var(--pal-choco, #432F2E); }
+.lp-words { background: var(--pal-butter, #FEEFB8); }
+.lp-step[data-current] .lp-node { outline-color: color-mix(in oklch, var(--pal-blue, #C4DAE8) 80%, transparent); }
+/* Пушистые глубокие тона (4–6) на шоколадной плашке не видны — в варианте 2 у них светлые пары того же цвета. */
+[data-v="2"] .plush-font[style*="plush-t4"] { filter: url(#plush-t0) !important; }
+[data-v="2"] .plush-font[style*="plush-t5"] { filter: url(#plush-t1) !important; }
+[data-v="2"] .plush-font[style*="plush-t6"] { filter: url(#plush-t2) !important; }
+/* Активный пункт меню платформы — голубой акцент с шоколадным текстом (у пункта в разметке тёмная заливка и светлый текст). */
+:is([data-v="1"], [data-v="2"]) [class*="aria-[current=page]:bg-ink"][aria-current="page"] { background-color: var(--pal-blue); color: var(--pal-choco); }
+/* Звёзды темы на шоколадном баннере: пустая звезда — приглушённым масляным, а не серым (на тёмном не видно). */
+.lp-banner .text-muted { color: color-mix(in oklab, var(--pal-butter, #FEEFB8) 70%, transparent); }

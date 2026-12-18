@@ -32,6 +32,10 @@ next-env.d.ts
 
 # Архив заказчика с пушистыми шрифтами (2026-11-29, 180 МБ — больше лимита GitHub): на сайте только public/fonts/FluffyPastel-Regular.woff2
 /fluffy-fonts.zip
+/fluffy-fonts-v2.zip
+/fluffy-fonts (2).zip
+/new font/
 
 # кэш Python (design/fluffy-font-fix.py)
 __pycache__/
+/PastelTextile-Regular.zip

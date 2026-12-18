@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F9DCC6"/><stop offset="1" stop-color="#EEBC9A"/></linearGradient>
+    <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C6A8"/><stop offset="1" stop-color="#E4AA88"/></linearGradient>
+    <linearGradient id="neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0A786"/><stop offset=".5" stop-color="#EDBB9C"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#A06E4A"/><stop offset="1" stop-color="#6E4630"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#C9DCF0"/><stop offset="1" stop-color="#97B8DD"/></linearGradient>
+    <radialGradient id="iris" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#8A6248"/><stop offset="1" stop-color="#4E3424"/></radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="faceClip"><path d="M256 108C302 108 338 140 338 192C338 232 326 260 306 278C292 290 274 296 256 296C238 296 220 290 206 278C186 260 174 232 174 192C174 140 210 108 256 108Z"/></clipPath>
+    <clipPath id="topClip"><path d="M110 470C110 404 138 366 194 350C212 345 224 340 232 330C244 345 268 345 280 330C288 340 300 345 318 350C374 366 402 404 402 470Z"/></clipPath>
+  </defs>
+
+  <!-- уши -->
+  <path fill="url(#ear)" d="M180 204C164 196 152 208 154 226C156 246 166 258 184 256Z"/>
+  <path fill="none" stroke="#D29370" stroke-width="2.4" stroke-linecap="round" opacity=".7" d="M174 212C165 212 162 221 164 232C166 241 171 247 177 249"/>
+  <path fill="url(#ear)" d="M332 204C348 196 360 208 358 226C356 246 346 258 328 256Z"/>
+  <path fill="none" stroke="#D29370" stroke-width="2.4" stroke-linecap="round" opacity=".7" d="M338 212C347 212 350 221 348 232C346 241 341 247 335 249"/>
+
+  <!-- шея -->
+  <path fill="url(#neck)" d="M234 266L233 330C233 342 279 342 279 330L278 266Z"/>
+
+  <!-- футболка -->
+  <path fill="url(#top)" d="M110 470C110 404 138 366 194 350C212 345 224 340 232 330C244 345 268 345 280 330C288 340 300 345 318 350C374 366 402 404 402 470Z"/>
+  <g clip-path="url(#topClip)">
+    <path fill="#7E9FC8" opacity=".45" filter="url(#soft)" d="M100 404C136 386 162 404 170 470L90 480Z"/>
+    <path fill="#7E9FC8" opacity=".55" filter="url(#soft)" d="M412 396C376 386 350 408 342 470L420 480Z"/>
+    <path fill="#fff" opacity=".22" filter="url(#soft)" d="M158 372C190 358 212 358 228 366C202 380 180 390 158 398Z"/>
+    <!-- швы рукавов -->
+    <path fill="none" stroke="#86A8D2" stroke-width="2.2" stroke-linecap="round" opacity=".7" d="M168 362C158 392 154 428 156 470M344 362C354 392 358 428 356 470"/>
+  </g>
+  <!-- ворот -->
+  <path fill="none" stroke="#DDE9F6" stroke-width="9" stroke-linecap="round" d="M230 332C242 349 270 349 282 332"/>
+
+  <!-- лицо -->
+  <path fill="url(#skin)" d="M256 108C302 108 338 140 338 192C338 232 326 260 306 278C292 290 274 296 256 296C238 296 220 290 206 278C186 260 174 232 174 192C174 140 210 108 256 108Z"/>
+  <g clip-path="url(#faceClip)">
+    <path fill="#E0A585" opacity=".45" filter="url(#soft)" d="M332 160C350 220 330 276 280 300L330 310L360 160Z"/>
+    <path fill="#E0A585" opacity=".35" filter="url(#soft)" d="M176 170C170 220 186 266 214 292L170 300Z"/>
+    <path fill="#C98564" opacity=".45" filter="url(#soft)" d="M190 160C220 172 290 174 340 168L340 100L180 100Z"/>
+    <ellipse cx="208" cy="246" rx="20" ry="12" fill="#F29A92" opacity=".4" filter="url(#soft2)"/>
+    <ellipse cx="304" cy="246" rx="20" ry="12" fill="#F29A92" opacity=".34" filter="url(#soft2)"/>
+  </g>
+
+  <!-- брови -->
+  <path fill="#7A4F36" d="M204 192C212 184 226 182 240 186C241 188 239 190 237 190C226 188 215 190 206 195C204 195 203 193 204 192Z"/>
+  <path fill="#7A4F36" d="M308 192C300 184 286 182 272 186C271 188 273 190 275 190C286 188 297 190 306 195C308 195 309 193 308 192Z"/>
+
+  <!-- глаза -->
+  <path fill="#FDFBF8" d="M206 211C213 201 230 200 239 210C230 218 213 218 206 211Z"/>
+  <circle cx="222.5" cy="209.5" r="8.4" fill="url(#iris)"/>
+  <circle cx="222.5" cy="209.5" r="3.6" fill="#24170F"/>
+  <circle cx="225.2" cy="206.6" r="2.1" fill="#fff"/>
+  <path fill="none" stroke="#3E2A20" stroke-width="2.6" stroke-linecap="round" d="M203 211C211 199 230 197 241 209"/>
+  <path fill="none" stroke="#D3A286" stroke-width="1.4" stroke-linecap="round" opacity=".8" d="M208 216C217 220 230 219 237 214"/>
+
+  <path fill="#FDFBF8" d="M306 211C299 201 282 200 273 210C282 218 299 218 306 211Z"/>
+  <circle cx="289.5" cy="209.5" r="8.4" fill="url(#iris)"/>
+  <circle cx="289.5" cy="209.5" r="3.6" fill="#24170F"/>
+  <circle cx="292.2" cy="206.6" r="2.1" fill="#fff"/>
+  <path fill="none" stroke="#3E2A20" stroke-width="2.6" stroke-linecap="round" d="M309 211C301 199 282 197 271 209"/>
+  <path fill="none" stroke="#D3A286" stroke-width="1.4" stroke-linecap="round" opacity=".8" d="M304 216C295 220 282 219 275 214"/>
+
+  <!-- нос -->
+  <path fill="#DDA084" opacity=".5" filter="url(#soft2)" d="M261 222C264 232 265 240 264 246L257 246C259 238 259 230 261 222Z"/>
+  <path fill="none" stroke="#CC8C70" stroke-width="2.3" stroke-linecap="round" d="M249 244C252 247 254 248 256 247C258 248 260 247 263 244"/>
+
+  <!-- улыбка -->
+  <path fill="#D47F80" d="M240 264C248 266 264 266 272 264C268 276 244 276 240 264Z"/>
+  <path fill="none" stroke="#B9676B" stroke-width="2.2" stroke-linecap="round" d="M236 262C244 267 268 267 276 262"/>
+  <path fill="#fff" opacity=".3" d="M250 271C254 273 259 273 262 271C259 274 253 274 250 271Z"/>
+
+  <!-- волосы с чёлкой -->
+  <path fill="url(#hair)" d="M172 214C162 170 168 124 196 100C218 82 240 76 262 76C300 76 330 92 344 124C354 150 350 186 340 214C336 198 334 184 332 172C326 168 320 164 316 156C310 164 300 168 290 166C295 158 296 150 294 142C284 156 268 162 250 160C256 154 258 146 256 138C244 152 228 160 208 162C213 156 214 150 212 144C204 154 194 160 186 164C182 180 180 198 178 214Z"/>
+  <path fill="none" stroke="#C0906A" stroke-width="3" stroke-linecap="round" opacity=".5" d="M214 104C238 96 270 98 300 110M256 106C258 118 256 128 250 138M300 116C304 128 302 140 296 148"/>
+  <path fill="none" stroke="#C0906A" stroke-width="2.6" stroke-linecap="round" opacity=".45" d="M206 112C192 126 184 144 182 166"/>
+  <path fill="#fff" opacity=".14" filter="url(#soft)" d="M222 92C252 84 290 90 316 108C288 104 252 100 222 100Z"/>
+</svg>

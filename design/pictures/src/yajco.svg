@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="brown" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#F3D2AE"/><stop offset=".55" stop-color="#E2AE7E"/><stop offset="1" stop-color="#C38A5C"/></radialGradient>
+    <radialGradient id="white" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#FFFCF6"/><stop offset=".6" stop-color="#F3EBDF"/><stop offset="1" stop-color="#D9CCBA"/></radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="egg"><path d="M0 -180C75 -180 128 -82 128 18C128 98 72 150 0 150C-72 150 -128 98 -128 18C-128 -82 -75 -180 0 -180Z"/></clipPath>
+  </defs>
+<g data-centered="1" transform="translate(0 -44)">
+  <!-- белое яйцо позади -->
+  <g transform="translate(176 292) rotate(-14) scale(.8)">
+    <path fill="url(#white)" d="M0 -180C75 -180 128 -82 128 18C128 98 72 150 0 150C-72 150 -128 98 -128 18C-128 -82 -75 -180 0 -180Z"/>
+    <g clip-path="url(#egg)">
+      <path fill="#A8957E" opacity=".4" filter="url(#soft)" d="M-140 60C-90 130 60 140 140 40L150 170L-150 170Z"/>
+      <path fill="#fff" opacity=".6" filter="url(#soft2)" d="M-80 -90C-66 -128 -40 -150 -16 -152C-36 -126 -56 -96 -64 -60C-74 -58 -84 -72 -80 -90Z"/>
+    </g>
+  </g>
+  <!-- коричневое яйцо спереди -->
+  <g transform="translate(298 315)">
+    <path fill="url(#brown)" d="M0 -180C75 -180 128 -82 128 18C128 98 72 150 0 150C-72 150 -128 98 -128 18C-128 -82 -75 -180 0 -180Z"/>
+    <g clip-path="url(#egg)">
+      <path fill="#9A6A42" opacity=".45" filter="url(#soft)" d="M-140 50C-90 130 60 140 140 20L150 170L-150 170Z"/>
+      <path fill="#9A6A42" opacity=".3" filter="url(#soft)" d="M120 -60C150 0 140 90 90 150L160 160L160 -60Z"/>
+      <g fill="#B98458" opacity=".45">
+        <circle cx="-50" cy="-40" r="2.4"/><circle cx="30" cy="-90" r="2"/><circle cx="60" cy="-10" r="2.4"/><circle cx="-20" cy="40" r="2"/>
+        <circle cx="80" cy="60" r="2.2"/><circle cx="-80" cy="70" r="2"/><circle cx="20" cy="100" r="2.2"/><circle cx="-30" cy="-120" r="1.8"/>
+      </g>
+      <path fill="#fff" opacity=".55" filter="url(#soft2)" d="M-80 -90C-66 -128 -40 -150 -16 -152C-36 -126 -56 -96 -64 -60C-74 -58 -84 -72 -80 -90Z"/>
+    </g>
+  </g>
+</g>
+</svg>

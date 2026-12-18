@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="rib" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F6B9CC"/><stop offset="1" stop-color="#DE85A4"/></linearGradient>
+    <linearGradient id="ribD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E496B0"/><stop offset="1" stop-color="#C96E8F"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="loopL"><path d="M256 240C222 186 140 122 86 146C44 166 42 296 84 324C132 356 214 304 256 276Z"/></clipPath>
+    <clipPath id="loopR"><path d="M256 240C290 186 372 122 426 146C468 166 470 296 428 324C380 356 298 304 256 276Z"/></clipPath>
+  </defs>
+  <!-- концы ленты -->
+  <path fill="url(#ribD)" d="M238 270C222 320 196 380 170 444L208 432L226 462C246 404 260 336 268 280Z"/>
+  <path fill="url(#ribD)" d="M274 270C290 320 316 380 342 444L304 432L286 462C266 404 252 336 244 280Z"/>
+  <!-- петли -->
+  <path fill="url(#rib)" d="M256 240C222 186 140 122 86 146C44 166 42 296 84 324C132 356 214 304 256 276Z"/>
+  <path fill="url(#rib)" d="M256 240C290 186 372 122 426 146C468 166 470 296 428 324C380 356 298 304 256 276Z"/>
+  <g clip-path="url(#loopL)">
+    <path fill="#B85A7C" opacity=".4" filter="url(#soft2)" d="M258 244C226 222 170 200 132 210C164 226 214 252 258 270Z"/>
+    <path fill="#B85A7C" opacity=".35" filter="url(#soft)" d="M40 280C80 330 160 340 220 300L230 360L40 360Z"/>
+    <path fill="#fff" opacity=".45" filter="url(#soft2)" d="M80 180C100 158 140 158 180 178C150 182 116 196 92 220C80 214 74 196 80 180Z"/>
+  </g>
+  <g clip-path="url(#loopR)">
+    <path fill="#B85A7C" opacity=".45" filter="url(#soft2)" d="M254 244C286 222 342 200 380 210C348 226 298 252 254 270Z"/>
+    <path fill="#B85A7C" opacity=".45" filter="url(#soft)" d="M472 260C440 330 360 340 290 300L280 360L472 360Z"/>
+    <path fill="#fff" opacity=".35" filter="url(#soft2)" d="M300 196C330 170 370 160 410 166C380 176 346 192 320 214C306 214 298 206 300 196Z"/>
+  </g>
+  <!-- узелок -->
+  <path fill="url(#ribD)" d="M232 236C244 228 268 228 280 236C288 252 288 270 280 284C268 292 244 292 232 284C224 270 224 252 232 236Z"/>
+  <path fill="none" stroke="#B85A7C" stroke-width="2.5" stroke-linecap="round" opacity=".6" d="M240 244C238 256 238 266 240 278M272 244C274 256 274 266 272 278"/>
+  <path fill="#fff" opacity=".35" d="M240 238C248 234 262 234 270 238C262 242 248 242 240 238Z"/>
+</svg>

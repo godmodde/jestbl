@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="hat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A516E"/><stop offset=".45" stop-color="#433B55"/><stop offset="1" stop-color="#2B2637"/></linearGradient>
+    <linearGradient id="brim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B4360"/><stop offset="1" stop-color="#272231"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A6180"/><stop offset="1" stop-color="#4A4260"/></linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3C2D2"/><stop offset=".6" stop-color="#DE97B2"/><stop offset="1" stop-color="#C47896"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="crown"><path d="M156 76L168 380C220 392 292 392 344 380L356 76Z"/></clipPath>
+  </defs>
+  <!-- поля -->
+  <ellipse cx="256" cy="384" rx="204" ry="40" fill="url(#brim)"/>
+  <path fill="none" stroke="#6E6585" stroke-width="3" stroke-linecap="round" opacity=".6" d="M70 372C110 352 180 344 256 344C332 344 402 352 442 372"/>
+  <!-- тулья -->
+  <path fill="url(#hat)" d="M156 76L168 380C220 392 292 392 344 380L356 76Z"/>
+  <g clip-path="url(#crown)">
+    <path fill="#fff" opacity=".22" filter="url(#soft)" d="M184 90L196 370L212 370L204 90Z"/>
+    <!-- лента -->
+    <path fill="url(#band)" d="M150 306C210 318 302 318 362 306L362 384L150 384Z"/>
+    <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45" d="M160 312C214 322 298 322 352 312"/>
+    <path fill="#1E1A28" opacity=".35" filter="url(#soft2)" d="M150 376C210 390 302 390 362 376L362 400L150 400Z"/>
+  </g>
+  <!-- верх тульи -->
+  <ellipse cx="256" cy="78" rx="100" ry="16" fill="url(#top)"/>
+</svg>

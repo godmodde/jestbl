@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="stick" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A66A0"/><stop offset="1" stop-color="#3E3158"/></linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FCE7A4"/><stop offset=".55" stop-color="#F2C552"/><stop offset="1" stop-color="#DCA234"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="starClip"><path d="M371 70L383 139L449 158L388 190L391 259L341 211L276 235L306 173L263 118L332 128Z"/></clipPath>
+  </defs>
+  <!-- палочка: светлый кончик у ручки -->
+  <path fill="none" stroke="url(#stick)" stroke-width="24" stroke-linecap="round" d="M92 456L322 226"/>
+  <path fill="none" stroke="#F4ECF8" stroke-width="24" stroke-linecap="round" d="M92 456L122 426"/>
+  <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35" d="M136 404L300 240"/>
+  <!-- звезда: скруглённые лучи -->
+  <path fill="url(#star)" stroke="url(#star)" stroke-width="14" stroke-linejoin="round" d="M371 70L383 139L449 158L388 190L391 259L341 211L276 235L306 173L263 118L332 128Z"/>
+  <g clip-path="url(#starClip)">
+    <path fill="#B87E1E" opacity=".35" filter="url(#soft)" d="M460 160C430 200 400 230 340 240L400 280L470 200Z"/>
+    <path fill="#fff" opacity=".5" filter="url(#soft2)" d="M300 130C320 124 340 128 352 138C336 146 318 160 308 176C298 168 294 146 300 130Z"/>
+  </g>
+  <!-- искорки -->
+  <g fill="#F6D778">
+    <path d="M210 92C214 112 218 116 238 120C218 124 214 128 210 148C206 128 202 124 182 120C202 116 206 112 210 92Z"/>
+    <path d="M452 266C455 280 458 283 472 286C458 289 455 292 452 306C449 292 446 289 432 286C446 283 449 280 452 266Z"/>
+  </g>
+  <path fill="#FBEBC0" d="M462 46C464 56 466 58 476 60C466 62 464 64 462 74C460 64 458 62 448 60C458 58 460 56 462 46Z"/>
+</svg>

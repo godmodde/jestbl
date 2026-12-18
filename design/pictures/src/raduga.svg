@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5A4A6A" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EEF3F9"/><stop offset="1" stop-color="#CCD8E6"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="arc"><path d="M56 382A200 200 0 0 1 456 382L323 382A67 67 0 0 0 189 382Z"/></clipPath>
+    <clipPath id="cl">
+      <circle cx="80" cy="402" r="36"/><circle cx="126" cy="378" r="46"/><circle cx="178" cy="398" r="36"/><rect x="48" y="404" width="168" height="44" rx="22"/>
+      <circle cx="432" cy="402" r="36"/><circle cx="386" cy="378" r="46"/><circle cx="334" cy="398" r="36"/><rect x="296" y="404" width="168" height="44" rx="22"/>
+    </clipPath>
+  </defs>
+<g data-centered="1" transform="translate(0 -58)">
+  <!-- дуга: семь цветов -->
+  <g fill="none" stroke-width="20">
+    <path stroke="#EE8B8B" d="M65.5 382A190.5 190.5 0 0 1 446.5 382"/>
+    <path stroke="#F4AE78" d="M84.5 382A171.5 171.5 0 0 1 427.5 382"/>
+    <path stroke="#F6D57A" d="M103.5 382A152.5 152.5 0 0 1 408.5 382"/>
+    <path stroke="#A9D48C" d="M122.5 382A133.5 133.5 0 0 1 389.5 382"/>
+    <path stroke="#91C8E8" d="M141.5 382A114.5 114.5 0 0 1 370.5 382"/>
+    <path stroke="#90A6DE" d="M160.5 382A95.5 95.5 0 0 1 351.5 382"/>
+    <path stroke="#B79BD8" d="M179.5 382A76.5 76.5 0 0 1 332.5 382"/>
+  </g>
+  <g clip-path="url(#arc)">
+    <rect x="40" y="170" width="432" height="210" fill="url(#sheen)"/>
+    <path fill="#fff" opacity=".4" filter="url(#soft2)" d="M86 300C104 240 150 196 206 182C160 210 124 250 106 304C98 312 84 310 86 300Z"/>
+  </g>
+  <!-- облачка на концах -->
+  <g clip-path="url(#cl)">
+    <rect x="30" y="320" width="452" height="140" fill="url(#cloud)"/>
+    <path fill="#9FB1C8" opacity=".45" filter="url(#soft)" d="M30 436C140 424 380 424 482 436L482 470L30 470Z"/>
+    <g fill="#fff" opacity=".7" filter="url(#soft2)"><ellipse cx="114" cy="352" rx="22" ry="11"/><ellipse cx="374" cy="352" rx="22" ry="11"/><ellipse cx="68" cy="384" rx="12" ry="7"/><ellipse cx="320" cy="384" rx="12" ry="7"/></g>
+  </g>
+</g>
+</svg>

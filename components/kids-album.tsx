@@ -46,6 +46,7 @@ export function StationIcon({ kind, size = 28 }: { kind: string; size?: number }
     trace: <><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="m13 7 4 4" /></>,
     move: <><path d="M4 18c2-7 7-11 15-11" /><path d="m15 3 4 4-4 4" /><circle cx="4" cy="18" r="1.6" /></>,
     choose: <><rect x="2.5" y="7" width="5.5" height="10" rx="1.5" /><rect x="9.25" y="7" width="5.5" height="10" rx="1.5" /><rect x="16" y="7" width="5.5" height="10" rx="1.5" /></>,
+    lesson: <path d="M8.5 5.8v12.4a.8.8 0 0 0 1.2.7l9.6-6.2a.8.8 0 0 0 0-1.4L9.7 5.1a.8.8 0 0 0-1.2.7z" />,
     show: <path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7-2.6 0-4.2-1.4-5.6-3.7L3.2 13a1.5 1.5 0 0 1 2.5-1.6L8 14" />,
   };
   return (

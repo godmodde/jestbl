@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="peel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAE38A"/><stop offset="1" stop-color="#EEC54E"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDC453"/><stop offset="1" stop-color="#D9A73A"/></linearGradient>
+    <linearGradient id="peelB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFD46C"/><stop offset="1" stop-color="#DDB043"/></linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9B65A"/><stop offset="1" stop-color="#8E9140"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="c"><path d="M419 109C422 118 435 143 438 168C440 192 441 227 436 255C430 283 418 313 403 338C387 363 366 387 343 405C320 424 291 439 264 448C236 457 202 461 177 461C151 460 125 451 109 448C94 444 88 440 83 439L85 425C89 424 97 424 110 420C124 416 146 408 166 399C185 389 207 377 225 365C243 353 260 339 275 325C291 311 305 296 319 279C333 263 345 246 357 226C368 207 380 183 388 163C396 144 403 119 405 110Z"/></clipPath>
+  </defs>
+  <!-- второй банан позади -->
+  <g transform="translate(418 64) rotate(9) scale(.93) translate(-418 -64)">
+    <path fill="url(#stem)" d="M404 114C404 96 406 78 412 62L432 64C430 80 426 98 422 116Z"/>
+    <path fill="url(#peelB)" d="M419 109C422 118 435 143 438 168C440 192 441 227 436 255C430 283 418 313 403 338C387 363 366 387 343 405C320 424 291 439 264 448C236 457 202 461 177 461C151 460 125 451 109 448C94 444 88 440 83 439L85 425C89 424 97 424 110 420C124 416 146 408 166 399C185 389 207 377 225 365C243 353 260 339 275 325C291 311 305 296 319 279C333 263 345 246 357 226C368 207 380 183 388 163C396 144 403 119 405 110Z"/>
+    <g clip-path="url(#c)">
+      <path fill="#C99A32" opacity=".5" filter="url(#soft)" d="M415 109C416 119 423 144 422 166C421 189 418 220 410 246C403 271 391 297 376 319C361 342 342 363 321 380C300 397 276 411 251 421C227 432 197 438 173 441L80 480L470 480L470 100Z"/>
+      <path fill="#A9B455" opacity=".7" filter="url(#soft)" d="M390 90L450 90L446 170L384 160Z"/>
+      <ellipse cx="84" cy="432" rx="14" ry="12" fill="#6E4E2C"/>
+    </g>
+  </g>
+  <!-- хвостик -->
+  <path fill="url(#stem)" d="M404 114C404 96 406 78 412 62L432 64C430 80 426 98 422 116Z"/>
+  <path fill="#6E5A34" d="M411 64C412 56 432 56 433 64C432 70 412 70 411 64Z"/>
+  <!-- банан -->
+  <path fill="url(#peel)" d="M419 109C422 118 435 143 438 168C440 192 441 227 436 255C430 283 418 313 403 338C387 363 366 387 343 405C320 424 291 439 264 448C236 457 202 461 177 461C151 460 125 451 109 448C94 444 88 440 83 439L85 425C89 424 97 424 110 420C124 416 146 408 166 399C185 389 207 377 225 365C243 353 260 339 275 325C291 311 305 296 319 279C333 263 345 246 357 226C368 207 380 183 388 163C396 144 403 119 405 110Z"/>
+  <g clip-path="url(#c)">
+    <!-- грань -->
+    <path fill="url(#side)" d="M415 109C416 119 423 144 422 166C421 189 418 220 410 246C403 271 391 297 376 319C361 342 342 363 321 380C300 397 276 411 251 421C227 432 197 438 173 441C149 444 124 440 110 439C95 438 88 435 84 434L80 480L470 480L470 100Z"/>
+    <path fill="#B98425" opacity=".4" filter="url(#soft)" d="M450 160C452 280 380 420 200 470L470 480Z"/>
+    <!-- зелёное у хвостика, тёмный кончик -->
+    <path fill="#A9B455" opacity=".7" filter="url(#soft)" d="M390 90L450 90L446 170L384 160Z"/>
+    <ellipse cx="84" cy="432" rx="14" ry="12" fill="#6E4E2C"/>
+    <!-- блик -->
+    <path fill="#fff" opacity=".5" filter="url(#soft2)" d="M380 184C366 240 330 300 280 342C300 300 336 250 362 190C368 180 382 176 380 184Z"/>
+  </g>
+</svg>

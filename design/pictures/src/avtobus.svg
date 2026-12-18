@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8E5A8"/><stop offset="1" stop-color="#E2BC62"/></linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBCB7E"/><stop offset="1" stop-color="#D4A84E"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4F1FB"/><stop offset="1" stop-color="#A9CAE7"/></linearGradient>
+    <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1EFEA"/><stop offset="1" stop-color="#CBC6BE"/></linearGradient>
+    <linearGradient id="skirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9A49C"/><stop offset="1" stop-color="#8A857E"/></linearGradient>
+    <linearGradient id="tyre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#56565F"/><stop offset="1" stop-color="#303038"/></linearGradient>
+    <linearGradient id="hub" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#E6E9ED"/><stop offset="1" stop-color="#A2AAB4"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="bodyClip"><path d="M58 340H444C460 340 470 350 471 368L472 438C472 444 468 448 462 448H52C46 448 42 444 42 438V354C42 346 48 340 58 340Z"/></clipPath>
+    <clipPath id="glassClip">
+      <path d="M46 362C46 358 49 356 53 356H86V413H46Z"/>
+      <rect x="138" y="356" width="48" height="57" rx="4"/><rect x="192" y="356" width="46" height="57" rx="4"/>
+      <rect x="296" y="356" width="48" height="57" rx="4"/><rect x="350" y="356" width="48" height="57" rx="4"/>
+      <path d="M451 348H456C464 348 469 354 469.8 366L470.4 426H451Z"/>
+      <rect x="95" y="362" width="16" height="80" rx="2"/><rect x="113" y="362" width="16" height="80" rx="2"/>
+      <rect x="247" y="362" width="18.5" height="80" rx="2"/><rect x="268.5" y="362" width="18.5" height="80" rx="2"/>
+      <rect x="407" y="362" width="17" height="80" rx="2"/><rect x="426" y="362" width="17" height="80" rx="2"/>
+    </clipPath>
+  </defs>
+<g data-centered="1" transform="translate(0 -139)">
+
+  <!-- кондиционер на крыше -->
+  <rect x="182" y="330" width="146" height="14" rx="6" fill="url(#grey)"/>
+
+  <!-- кузов -->
+  <path fill="url(#body)" d="M58 340H444C460 340 470 350 471 368L472 438C472 444 468 448 462 448H52C46 448 42 444 42 438V354C42 346 48 340 58 340Z"/>
+  <g clip-path="url(#bodyClip)">
+    <!-- юбка снизу -->
+    <rect x="40" y="439" width="440" height="11" fill="url(#skirt)"/>
+    <path fill="#B98F3A" opacity=".35" filter="url(#soft)" d="M30 412C150 424 350 424 490 412L490 470L30 470Z"/>
+    <path fill="#B98F3A" opacity=".3" filter="url(#soft)" d="M462 340C476 380 476 420 466 456L490 456L490 340Z"/>
+    <path fill="#fff" opacity=".45" filter="url(#soft2)" d="M60 344H440C452 344 458 348 460 352H60Z"/>
+    <!-- арки колёс -->
+    <circle cx="160" cy="440" r="26" fill="#4C4851"/>
+    <circle cx="372" cy="440" r="26" fill="#4C4851"/>
+  </g>
+
+  <!-- двери: рамы -->
+  <rect x="92" y="358" width="40" height="90" rx="3" fill="url(#door)"/>
+  <rect x="244" y="358" width="46" height="90" rx="3" fill="url(#door)"/>
+  <rect x="404" y="358" width="42" height="90" rx="3" fill="url(#door)"/>
+
+  <!-- стёкла -->
+  <rect x="0" y="340" width="512" height="110" fill="url(#glass)" clip-path="url(#glassClip)"/>
+  <g clip-path="url(#glassClip)" fill="#fff" opacity=".45" filter="url(#soft2)">
+    <path d="M60 352L78 352L56 420L38 420Z"/>
+    <path d="M150 352L170 352L144 420L124 420Z"/><path d="M206 352L222 352L198 420L182 420Z"/>
+    <path d="M310 352L330 352L304 420L284 420Z"/><path d="M364 352L380 352L356 420L340 420Z"/>
+    <path d="M100 358L110 358L96 444L86 444Z"/><path d="M254 358L264 358L250 444L240 444Z"/><path d="M412 358L422 358L408 444L398 444Z"/>
+    <path d="M455 346L463 346L461 428L453 428Z"/>
+  </g>
+  <!-- стыки створок -->
+  <path fill="none" stroke="#B88E3E" stroke-width="2" stroke-linecap="round" d="M112 360V446M267 360V446M425 360V446"/>
+
+  <!-- фара и задний фонарь -->
+  <rect x="461" y="429" width="11" height="8" rx="3" fill="#FFF4D2"/>
+  <rect x="42" y="418" width="5" height="16" rx="2" fill="#E58894"/>
+
+  <!-- колёса -->
+  <g>
+    <circle cx="160" cy="440" r="20" fill="url(#tyre)"/>
+    <circle cx="372" cy="440" r="20" fill="url(#tyre)"/>
+    <circle cx="160" cy="440" r="11" fill="url(#hub)"/>
+    <circle cx="372" cy="440" r="11" fill="url(#hub)"/>
+    <circle cx="160" cy="440" r="4" fill="#7E8690"/>
+    <circle cx="372" cy="440" r="4" fill="#7E8690"/>
+    <path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".3" d="M144 430A18 18 0 0 1 154 423M356 430A18 18 0 0 1 366 423"/>
+  </g>
+</g>
+</svg>

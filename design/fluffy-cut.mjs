@@ -13,7 +13,7 @@ const ROWS = [9, 9, 9, 6];
 // Тона плашек — пастель варианта 3 (--plush-a…d в globals.css); буквы — глубже, чтобы заголовки читались на бумаге.
 const TONES = { a: "#E8B9C8", b: "#AFCBE6", c: "#CDB8DC", d: "#F1DE9C" };
 // 4, 5, 6 — глубже, для пушистых заголовков и чисел на розовой, голубой и сиреневой карточке (контраст с плашкой от 3:1).
-const INKS = ["#CF6A90", "#4A8FCB", "#9873C6", "#A0648F", "#9A3A62", "#2F68A3", "#5B3C8C"];
+const INKS = ["#E25A98", "#1494DF", "#9867E1", "#E39420", "#A82362", "#0C67B5", "#5F319D"]; // 2026-12-07: ярче, мёд вместо сливы (цифры 34–44 перекрашены этим recolor)
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, s, l]; }

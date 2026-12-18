@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F2A062"/><stop offset="1" stop-color="#D66A33"/></linearGradient>
+    <linearGradient id="furU" gradientUnits="userSpaceOnUse" x1="250" y1="130" x2="200" y2="465"><stop offset="0" stop-color="#F2A062"/><stop offset="1" stop-color="#D2652F"/></linearGradient>
+    <linearGradient id="furD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9773F"/><stop offset="1" stop-color="#B55828"/></linearGradient>
+    <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFAF4"/><stop offset="1" stop-color="#EDE0D2"/></linearGradient>
+    <linearGradient id="black" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55433C"/><stop offset="1" stop-color="#2F2522"/></linearGradient>
+    <!-- лапы: рыжие сверху, «чулки» снизу -->
+    <linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="465"><stop offset="0" stop-color="#E3844A"/><stop offset=".3" stop-color="#DE7B42"/><stop offset=".48" stop-color="#8E4A30"/><stop offset=".62" stop-color="#4E3C36"/><stop offset="1" stop-color="#2F2522"/></linearGradient>
+    <linearGradient id="legD" gradientUnits="userSpaceOnUse" x1="0" y1="340" x2="0" y2="465"><stop offset="0" stop-color="#B55828"/><stop offset=".3" stop-color="#6E3E2C"/><stop offset=".5" stop-color="#3A2D29"/><stop offset="1" stop-color="#261E1C"/></linearGradient>
+    <radialGradient id="eye" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#F3C863"/><stop offset="1" stop-color="#D08C32"/></radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <clipPath id="bodyClip">
+      <path d="M258 150C245 180 228 220 215 250C190 290 170 330 158 370C145 410 145 440 160 462L270 462C282 432 292 404 304 386C322 362 340 330 342 290C344 252 332 222 312 200Z"/>
+      <path d="M195 352C166 352 143 378 143 408C143 438 160 462 190 462L242 462C252 440 252 380 232 360C222 354 208 352 195 352Z"/>
+    </clipPath>
+    <clipPath id="tailClip"><path d="M178 465C130 470 70 466 46 432C28 406 28 372 40 350C50 330 74 322 92 330C110 338 118 358 116 380C114 396 126 406 144 410C156 412 166 412 176 410Z"/></clipPath>
+    <clipPath id="headClip"><path d="M262 132C276 116 304 114 320 128C330 136 336 142 342 146C358 154 376 162 390 166C398 168 400 176 394 181C384 186 366 190 350 193C330 198 306 202 288 204C270 202 254 196 248 184C242 166 248 146 262 132Z"/></clipPath>
+    <clipPath id="earClip"><path d="M262 140C264 110 272 84 288 60C302 80 312 106 312 130Z"/></clipPath>
+  </defs>
+
+  <g transform="translate(40 0)">
+
+  <!-- пушистый хвост с белым кончиком -->
+  <path fill="url(#fur)" d="M178 465C130 470 70 466 46 432C28 406 28 372 40 350C50 330 74 322 92 330C110 338 118 358 116 380C114 396 126 406 144 410C156 412 166 412 176 410Z"/>
+  <g clip-path="url(#tailClip)">
+    <path fill="url(#white)" d="M24 366C40 374 54 368 66 376C80 384 100 378 124 368L124 310L24 310Z"/>
+    <path fill="#A9481F" opacity=".4" filter="url(#soft)" d="M40 400C60 450 120 470 180 466L180 480L30 480Z"/>
+    <path fill="#fff" opacity=".35" filter="url(#soft2)" d="M56 346C66 336 82 334 92 342C78 346 68 354 62 366C56 362 54 354 56 346Z"/>
+    <path fill="none" stroke="#C25E2C" stroke-width="3" stroke-linecap="round" opacity=".45" d="M66 420C86 436 116 444 148 446M52 396C58 412 70 424 84 432M92 396C96 410 108 420 124 426"/>
+  </g>
+
+  <!-- дальняя передняя лапа -->
+  <path fill="url(#legD)" d="M306 340C308 380 310 420 310 452L332 452C332 420 332 380 334 344Z"/>
+  <path fill="#261E1C" d="M306 456C306 447 313 442 323 442C333 442 342 447 342 455C342 462 337 465 330 465L311 465C308 465 306 461 306 456Z"/>
+
+  <!-- задняя лапа на земле -->
+  <path fill="url(#black)" d="M152 444C180 440 230 440 256 444C268 447 272 456 266 462C262 465 252 465 244 465L156 465Z"/>
+
+  <!-- туловище с бедром -->
+  <g fill="url(#furU)">
+    <path d="M258 150C245 180 228 220 215 250C190 290 170 330 158 370C145 410 145 440 160 462L270 462C282 432 292 404 304 386C322 362 340 330 342 290C344 252 332 222 312 200Z"/>
+    <path d="M195 352C166 352 143 378 143 408C143 438 160 462 190 462L242 462C252 440 252 380 232 360C222 354 208 352 195 352Z"/>
+  </g>
+  <g clip-path="url(#bodyClip)">
+    <!-- белая грудка вдоль переднего края -->
+    <path fill="url(#white)" d="M312 200C332 224 346 256 344 294C342 332 330 356 314 374C318 356 322 340 320 324C322 312 316 302 318 290C312 280 314 270 308 260C310 248 302 240 304 228C304 218 308 208 312 200Z"/>
+    <!-- тени: живот, край бедра, спина -->
+    <path fill="#A9481F" opacity=".45" filter="url(#soft)" d="M250 400C270 420 284 440 300 470L240 470Z"/>
+    <path fill="none" stroke="#A9481F" stroke-width="7" opacity=".5" filter="url(#soft2)" d="M244 456C254 424 252 384 228 360"/>
+    <path fill="#A9481F" opacity=".4" filter="url(#soft)" d="M148 430C170 470 220 470 246 440L250 480L140 480Z"/>
+    <path fill="#A9481F" opacity=".3" filter="url(#soft)" d="M150 330C160 300 180 270 205 250L140 250Z"/>
+    <path fill="#fff" opacity=".3" filter="url(#soft2)" d="M178 380C190 366 208 362 222 366C204 372 190 382 182 396C176 392 174 386 178 380Z"/>
+  </g>
+
+  <!-- ближняя передняя лапа -->
+  <path fill="url(#leg)" d="M276 300C286 290 304 292 316 304C320 350 318 410 316 450L288 452C288 420 288 380 284 346C280 330 274 314 276 300Z"/>
+  <path fill="#A9481F" opacity=".3" filter="url(#soft2)" d="M276 310C282 340 286 380 288 450L294 450C294 390 290 340 282 306Z"/>
+  <path fill="#2F2522" d="M284 455C284 446 292 441 304 441C316 441 326 446 326 455C326 462 320 465 312 465L290 465C286 465 284 461 284 455Z"/>
+  <path fill="#fff" opacity=".12" filter="url(#soft2)" d="M300 410C302 426 302 438 302 448L308 448C308 438 308 426 306 410Z"/>
+
+  <!-- дальнее ухо -->
+  <path fill="url(#furD)" d="M244 142C244 112 250 90 260 68C276 86 284 108 284 130Z"/>
+  <path fill="#3A2D29" d="M249 96C251 86 255 76 260 68C267 76 272 86 275 96C266 92 257 92 249 96Z"/>
+
+  <!-- голова -->
+  <path fill="url(#fur)" d="M262 132C276 116 304 114 320 128C330 136 336 142 342 146C358 154 376 162 390 166C398 168 400 176 394 181C384 186 366 190 350 193C330 198 306 202 288 204C270 202 254 196 248 184C242 166 248 146 262 132Z"/>
+  <g clip-path="url(#headClip)">
+    <!-- белая щека и подбородок -->
+    <path fill="url(#white)" d="M404 176C380 176 350 172 326 168C306 166 286 172 268 186C262 192 256 198 250 204L404 204Z"/>
+    <path fill="#A9481F" opacity=".35" filter="url(#soft)" d="M244 150C246 180 262 198 290 206L240 210Z"/>
+    <path fill="#fff" opacity=".3" filter="url(#soft2)" d="M276 128C290 120 306 120 316 128C302 130 290 136 282 144C276 142 272 134 276 128Z"/>
+  </g>
+
+  <!-- ближнее ухо: снаружи рыжее, кончик чёрный, спереди белый пух -->
+  <path fill="url(#fur)" d="M262 140C264 110 272 84 288 60C302 80 312 106 312 130Z"/>
+  <g clip-path="url(#earClip)">
+    <path fill="url(#black)" d="M260 96C270 92 290 90 310 96L310 56L260 56Z"/>
+    <path fill="#FBEFE4" d="M298 90C305 102 310 116 312 132L302 132C300 118 298 104 298 90Z"/>
+    <path fill="#A9481F" opacity=".35" filter="url(#soft2)" d="M264 120C272 118 282 120 290 126L290 140L262 140Z"/>
+  </g>
+
+  <!-- нос и рот -->
+  <path fill="url(#black)" d="M382 166C390 163 398 166 399 172C400 178 396 182 390 182C384 182 380 178 380 173C380 170 380 168 382 166Z"/>
+  <circle cx="390" cy="168" r="1.8" fill="#fff" opacity=".5"/>
+  <path fill="none" stroke="#5A4038" stroke-width="2.2" stroke-linecap="round" d="M390 183C384 188 372 190 360 190C352 190 346 189 340 187"/>
+
+  <!-- глаз -->
+  <path fill="url(#eye)" d="M310 148C316 140 328 139 334 145C328 152 316 154 310 148Z"/>
+  <ellipse cx="322" cy="146.5" rx="2.6" ry="5" fill="#1E140F"/>
+  <circle cx="324.4" cy="144" r="1.6" fill="#fff"/>
+  <path fill="none" stroke="#4A2E22" stroke-width="2.4" stroke-linecap="round" d="M307 149C313 138 330 137 337 145C342 148 346 152 350 156"/>
+  </g>
+</svg>

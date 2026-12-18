@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cap" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#CFE1F3"/><stop offset="1" stop-color="#93B5DC"/></linearGradient>
+    <linearGradient id="brim" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#B2CCEA"/><stop offset="1" stop-color="#7D9FCB"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="crown"><path d="M146 336C138 214 198 122 296 118C394 114 444 198 434 318C378 304 228 308 146 336Z"/></clipPath>
+    <clipPath id="brimClip"><path d="M342 316C300 358 220 394 130 400C70 404 30 392 28 374C26 358 80 344 146 334C220 326 290 320 342 316Z"/></clipPath>
+  </defs>
+  <!-- купол из клиньев -->
+  <path fill="url(#cap)" d="M146 336C138 214 198 122 296 118C394 114 444 198 434 318C378 304 228 308 146 336Z"/>
+  <g clip-path="url(#crown)">
+    <path fill="#5F82B4" opacity=".4" filter="url(#soft)" d="M444 190C446 270 424 314 370 318L460 340Z"/>
+    <path fill="#5F82B4" opacity=".3" filter="url(#soft)" d="M140 330C220 300 360 296 440 312L440 350L140 350Z"/>
+    <path fill="#fff" opacity=".4" filter="url(#soft2)" d="M178 226C192 176 232 144 278 134C248 158 224 192 210 240C196 246 176 240 178 226Z"/>
+    <path fill="none" stroke="#7397C6" stroke-width="3" stroke-linecap="round" opacity=".7" d="M298 124C262 176 242 252 240 330M298 124C334 176 356 246 360 316"/>
+    <path fill="none" stroke="#7397C6" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 6" opacity=".55" d="M288 132C256 182 238 252 236 324M308 132C342 182 362 246 366 314"/>
+  </g>
+  <!-- пуговка на макушке -->
+  <ellipse cx="298" cy="120" rx="18" ry="8" fill="#7D9FCB"/>
+  <!-- козырёк -->
+  <path fill="url(#brim)" d="M342 316C300 358 220 394 130 400C70 404 30 392 28 374C26 358 80 344 146 334C220 326 290 320 342 316Z"/>
+  <g clip-path="url(#brimClip)">
+    <path fill="#5A7CAE" opacity=".45" filter="url(#soft2)" d="M20 386C90 406 220 390 330 330L360 420L20 420Z"/>
+    <path fill="none" stroke="#6E91C2" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 6" opacity=".7" d="M48 378C110 384 220 364 312 330"/>
+    <path fill="#fff" opacity=".35" filter="url(#soft2)" d="M60 364C120 350 200 340 280 332C220 348 140 362 70 374Z"/>
+  </g>
+</svg>

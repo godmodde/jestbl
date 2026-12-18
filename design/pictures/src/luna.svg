@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="moon" cx=".3" cy=".38" r=".8"><stop offset="0" stop-color="#FFF8DC"/><stop offset=".6" stop-color="#F7E8B0"/><stop offset="1" stop-color="#E8D08C"/></radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="c"><path d="M249.3 62.1A200 200 0 1 0 422 370.5A178 178 0 0 1 249.3 62.1Z"/></clipPath>
+  </defs>
+  <g transform="translate(18 0)">
+  <!-- серп -->
+  <path fill="url(#moon)" d="M249.3 62.1A200 200 0 1 0 422 370.5A178 178 0 0 1 249.3 62.1Z"/>
+  <g clip-path="url(#c)">
+    <!-- тень у внутреннего края и снизу -->
+    <circle cx="354" cy="206" r="196" fill="none" stroke="#D8BC6E" stroke-width="26" opacity=".4" filter="url(#soft)"/>
+    <path fill="#D4B466" opacity=".3" filter="url(#soft)" d="M60 360C120 460 300 480 420 380L430 480L50 480Z"/>
+    <!-- моря -->
+    <g fill="#E2CB86" opacity=".55" filter="url(#soft2)">
+      <ellipse cx="118" cy="252" rx="30" ry="22" transform="rotate(-30 118 252)"/><ellipse cx="160" cy="370" rx="26" ry="16" transform="rotate(30 160 370)"/>
+      <ellipse cx="96" cy="320" rx="12" ry="18"/><ellipse cx="164" cy="168" rx="14" ry="10"/><ellipse cx="240" cy="418" rx="18" ry="10"/>
+    </g>
+    <!-- блик по внешнему краю -->
+    <path fill="#fff" opacity=".5" filter="url(#soft2)" d="M90 200C110 150 150 112 196 92C160 124 130 164 112 214C104 224 86 216 90 200Z"/>
+  </g>
+  </g>
+</svg>

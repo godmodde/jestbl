@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0BE6C"/><stop offset=".5" stop-color="#DE9C48"/><stop offset="1" stop-color="#B8742F"/></linearGradient>
+    <linearGradient id="cut" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9BE76"/><stop offset="1" stop-color="#F9E4B2"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="c"><path d="M-220 4C-220 -50 -196 -80 -150 -84C-60 -90 60 -90 150 -84C196 -80 220 -50 220 4C220 52 194 78 150 82C60 88 -60 88 -150 82C-194 78 -220 52 -220 4Z"/></clipPath>
+  </defs>
+<g data-centered="1" transform="translate(0 -53)">
+  <!-- батон наискось -->
+  <g transform="translate(256 310) rotate(-26)">
+    <path fill="url(#crust)" d="M-220 4C-220 -50 -196 -80 -150 -84C-60 -90 60 -90 150 -84C196 -80 220 -50 220 4C220 52 194 78 150 82C60 88 -60 88 -150 82C-194 78 -220 52 -220 4Z"/>
+    <g clip-path="url(#c)">
+      <!-- тень снизу, подпечённые концы -->
+      <path fill="#8E5222" opacity=".45" filter="url(#soft)" d="M-230 24C-170 66 -80 64 0 64C80 64 170 66 230 24L230 110L-230 110Z"/>
+      <ellipse cx="-222" cy="10" rx="38" ry="92" fill="#9A5A26" opacity=".35" filter="url(#soft)"/>
+      <ellipse cx="222" cy="10" rx="38" ry="92" fill="#9A5A26" opacity=".35" filter="url(#soft)"/>
+      <!-- надрезы -->
+      <g fill="url(#cut)">
+        <path d="M-178 -62C-158 -50 -122 8 -118 46C-140 36 -180 -14 -178 -62Z"/>
+        <path d="M-103 -62C-83 -50 -47 8 -43 46C-65 36 -105 -14 -103 -62Z"/>
+        <path d="M-28 -62C-8 -50 28 8 32 46C10 36 -30 -14 -28 -62Z"/>
+        <path d="M47 -62C67 -50 103 8 107 46C85 36 45 -14 47 -62Z"/>
+        <path d="M122 -62C142 -50 178 8 182 46C160 36 120 -14 122 -62Z"/>
+      </g>
+      <g fill="none" stroke="#9C5A22" stroke-width="3" stroke-linecap="round" opacity=".45">
+        <path d="M-178 -62C-158 -50 -122 8 -118 46"/>
+        <path d="M-103 -62C-83 -50 -47 8 -43 46"/>
+        <path d="M-28 -62C-8 -50 28 8 32 46"/>
+        <path d="M47 -62C67 -50 103 8 107 46"/>
+        <path d="M122 -62C142 -50 178 8 182 46"/>
+      </g>
+      <g fill="none" stroke="#FCEBC4" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+        <path d="M-178 -62C-180 -14 -140 36 -118 46"/>
+        <path d="M-103 -62C-105 -14 -65 36 -43 46"/>
+        <path d="M-28 -62C-30 -14 10 36 32 46"/>
+        <path d="M47 -62C45 -14 85 36 107 46"/>
+        <path d="M122 -62C120 -14 160 36 182 46"/>
+      </g>
+      <!-- блик -->
+      <path fill="#fff" opacity=".4" filter="url(#soft2)" d="M-176 -66C-110 -78 20 -80 110 -74C50 -62 -90 -58 -176 -52Z"/>
+    </g>
+  </g>
+</g>
+</svg>

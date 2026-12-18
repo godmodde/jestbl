@@ -4,12 +4,18 @@
 // ponytail: переключатель — инструмент согласования; после выбора оставить один вариант и убрать остальные.
 
 export const VARIANT_COOKIE = "vidno_variant";
-export type Variant = 1 | 2;
+export type Variant = 1 | 2 | 3 | 4 | 5 | 6;
 
 export const VARIANTS: { v: Variant; title: string; note: string }[] = [
-  { v: 1, title: "Основной", note: "Глянцевые плашки, пушистые буквы, светлый взрослый раздел" },
-  { v: 2, title: "Вариант 2", note: "Пока копия основного — для отдельных правок" },
+  { v: 1, title: "Основной", note: "Пастельный градиент" },
+  { v: 2, title: "Лён и бордо", note: "Серо-голубые плашки" },
+  { v: 3, title: "Пион и эспрессо", note: "Розовый фон, тёмные плашки" },
+  { v: 4, title: "Голубой и сливочный", note: "Шоколадные акценты" },
+  { v: 5, title: "Вишня и мёд", note: "Бордовые плашки, жёлтые кнопки" },
+  { v: 6, title: "Голубой и мёд", note: "Два оттенка голубого, жёлтые кнопки" },
 ];
 
+/* До 15.12.2026:
 // Старые cookie (3 и прочие) — основной.
-export const parseVariant = (raw?: string | null): Variant => (raw === "2" ? 2 : 1);
+Теперь принимаем все номера из меню. */
+export const parseVariant = (raw?: string | null): Variant => VARIANTS.find(({ v }) => String(v) === raw)?.v ?? 1;

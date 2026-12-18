@@ -19,8 +19,8 @@ const DIRECTION_TITLES: Record<string, string> = { alphabet: "Алфавит", a
 // Цены и число жестов — со схемы заказчика. ponytail: оплаты нет — «Открыть» ведёт в блок; подписку подключить отдельным этапом.
 const PRICES = ["3 000 ₽ в месяц", "5 000 ₽ за 2 месяца"];
 const BLOCKS = [
-  { age: "small" as const, title: "3–5 лет", signs: 35, tone: "a", plush: 4 },
-  { age: "big" as const, title: "6–12 лет", signs: 60, tone: "b", plush: 5 },
+  { age: "small" as const, title: "3–5 лет", signs: 115, tone: "a", plush: 4 },
+  { age: "big" as const, title: "6–12 лет", signs: 252, tone: "b", plush: 5 },
 ];
 // Темы отдельно (2026-11-19): у каждой — детский вариант (игры, наклейки) и взрослый (жест и пояснение).
 const POMPOMS = ["krasnyj", "zheltyj", "zelenyj", "sinij", "rozovyj"];
